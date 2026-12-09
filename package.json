@@ -1,0 +1,14 @@
+{
+  "name": "finance-dashboard",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Ứng dụng quản lý thu chi & tài sản cá nhân, chạy hoàn toàn trong trình duyệt",
+  "scripts": {
+    "dev": "node scripts/dev.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

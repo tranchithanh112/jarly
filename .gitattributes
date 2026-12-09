@@ -1,0 +1,2 @@
+# The CSP hash in index.html's meta tag is computed on the LF content of the inline script; keep LF on Windows checkouts too
+index.html text eol=lf

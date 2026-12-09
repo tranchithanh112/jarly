@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- CSP ở thẻ meta để chạy được trên mọi host tĩnh (GitHub Pages…), không cần cấu hình server -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-rwfoTZIldHd7ljnVIYTQMiGoLGd/5ku8BP8/1V+FgRI=' https://cdn.jsdelivr.net https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net https://api.dropboxapi.com https://content.dropboxapi.com https://www.googleapis.com https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; worker-src 'self'; manifest-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'">
+  <meta name="theme-color" content="#f6f2ec">
+  <script>
+    // Áp theme, bảng màu và ngôn ngữ trước khi vẽ trang để không bị nháy
+    (function () {
+      try {
+        var d = document.documentElement;
+        var t = localStorage.getItem('fin.theme');
+        if (t === 'light' || t === 'dark') d.setAttribute('data-theme', t);
+        var p = localStorage.getItem('fin.palette') || 'ios';
+        if (p !== 'bronze') d.setAttribute('data-palette', p);
+        d.lang = localStorage.getItem('fin.lang') || (/^vi\b/i.test(navigator.language || '') ? 'vi' : 'en');
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    /* Màn hình chờ: vẽ ngay từ HTML, trước khi CSS / JS của app tải xong */
+    html { background: #f6f2ec; }
+    @media (prefers-color-scheme: dark) { html:not([data-theme="light"]) { background: #0e0c0a; } }
+    html[data-theme="dark"] { background: #0e0c0a; }
+    #splash { position: fixed; inset: 0; z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 16px; background-color: #f6f2ec; color: #3a2f25; font: 600 20px/1.2 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      letter-spacing: -0.01em; transition: opacity .45s ease; }
+    @media (prefers-color-scheme: dark) { html:not([data-theme="light"]) #splash { background-color: #0e0c0a; color: #ece4d8; } }
+    html[data-theme="dark"] #splash { background-color: #0e0c0a; color: #ece4d8; }
+    #splash img { width: 84px; height: 84px; border-radius: 20px; }
+    #splash img, #splash .sp-name { animation: sp-in .6s cubic-bezier(.2,.7,.2,1) both; }
+    #splash .sp-name { animation-delay: .12s; }
+    /* Mở màn: logo + tên mờ dần, rồi nền tan ra để lộ app đang phóng vào */
+    #splash.out img, #splash.out .sp-name { transition: opacity .35s ease, transform .35s ease; opacity: 0; transform: scale(.96); animation: none; }
+    #splash.hide { opacity: 0; pointer-events: none; }
+    @keyframes sp-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { #splash img, #splash .sp-name { animation: none; } }
+  </style>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Jarly">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <title>Jarly</title>
+  <meta name="description" content="A local-first budget and net worth app. No server, no account. Your data stays in your browser.">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/themes.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js" integrity="sha384-dug+JxfBvklEQdJ4AYuBBAIScUz0bVN73xpy273gcAwHjb3qI0fXmuYNaNfdyYJG" crossorigin="anonymous" async></script>
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <div id="splash" aria-hidden="true"><img src="icons/icon.svg" alt=""><div class="sp-name">Jarly</div></div>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" style="fill:var(--logo-b)"/><g style="fill:var(--logo-fg1)"><circle cx="10.6" cy="9" r="2.3"/><rect x="8.8" y="12.6" width="3.6" height="11.4" rx="1.3"/><rect x="15.4" y="7.6" width="3.7" height="16.4" rx="1.3"/><rect x="15.4" y="7.6" width="10.2" height="3.6" rx="1.3"/><rect x="15.4" y="14.3" width="7.8" height="3.4" rx="1.2"/></g></svg></span>
+      <span class="brand-name">Jarly</span><span class="page-title" id="page-title"></span>
+    </div>
+    <nav class="tabs" id="tabs" aria-label="Điều hướng"></nav>
+    <div class="actions">
+      <select id="cur-select" class="cur" aria-label="Tiền tệ hiển thị">
+        <option>USD</option>
+        <option>VND</option>
+      </select>
+      <button class="icon-btn" id="btn-privacy" title="Ẩn / hiện số dư"></button>
+      <button class="icon-btn" id="btn-theme" title="Giao diện sáng / tối"></button>
+      <button class="pill" id="sync-status"></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="tab" id="tab-overview"></section>
+    <section class="tab" id="tab-budget" hidden></section>
+    <section class="tab" id="tab-settings" hidden></section>
+  </main>
+
+  <button class="fab" id="fab" aria-label="Ghi thu chi"></button>
+  <nav class="bottom-nav" id="bottom-nav" aria-label="Điều hướng"></nav>
+
+  <div id="toasts" aria-live="polite"></div>
+</body>
+</html>

@@ -1,0 +1,2868 @@
+{
+ "app": "finance-dashboard",
+ "state": {
+  "version": 1,
+  "updatedAt": 1796789475687,
+  "editedAt": 1796789475687,
+  "settings": {
+   "displayCurrency": "USD",
+   "fxManual": 25500,
+   "goal": {
+    "amount": 10000,
+    "currency": "USD"
+   }
+  },
+  "cash": [
+   {
+    "id": "bank",
+    "name": "Checking account",
+    "amount": 18000000,
+    "currency": "VND",
+    "anchorAt": 1796789475686,
+    "anchorDate": "2026-12-09"
+   },
+   {
+    "id": "wallet",
+    "name": "Cash wallet",
+    "amount": 1500000,
+    "currency": "VND",
+    "anchorAt": 1796789475686,
+    "anchorDate": "2026-12-09"
+   },
+   {
+    "id": "savings",
+    "name": "Savings account",
+    "amount": 60000000,
+    "currency": "VND",
+    "anchorAt": 1796789475686,
+    "anchorDate": "2026-12-09"
+   },
+   {
+    "id": "brokerage",
+    "name": "Index fund (manual)",
+    "amount": 45000000,
+    "currency": "VND",
+    "anchorAt": 1796789475686,
+    "anchorDate": "2026-12-09"
+   }
+  ],
+  "budget": {
+   "jars": [
+    {
+     "id": "nec",
+     "name": "Thiết yếu",
+     "pct": 30,
+     "color": "#4f7cff"
+    },
+    {
+     "id": "save",
+     "name": "Tiết kiệm",
+     "pct": 20,
+     "color": "#17c3a5"
+    },
+    {
+     "id": "invest",
+     "name": "Đầu tư",
+     "pct": 35,
+     "color": "#a162f7"
+    },
+    {
+     "id": "play",
+     "name": "Hưởng thụ",
+     "pct": 15,
+     "color": "#f5a524"
+    }
+   ],
+   "categories": [
+    {
+     "id": "food",
+     "name": "Ăn uống",
+     "icon": "🍜",
+     "type": "expense",
+     "jar": "nec"
+    },
+    {
+     "id": "transport",
+     "name": "Di chuyển",
+     "icon": "🛵",
+     "type": "expense",
+     "jar": "nec"
+    },
+    {
+     "id": "bills",
+     "name": "Hóa đơn & điện thoại",
+     "icon": "📱",
+     "type": "expense",
+     "jar": "nec"
+    },
+    {
+     "id": "health",
+     "name": "Sức khỏe",
+     "icon": "💊",
+     "type": "expense",
+     "jar": "nec"
+    },
+    {
+     "id": "family",
+     "name": "Gửi gia đình",
+     "icon": "🏠",
+     "type": "expense",
+     "jar": "nec"
+    },
+    {
+     "id": "debtpay",
+     "name": "Trả nợ",
+     "icon": "💳",
+     "type": "expense",
+     "jar": "nec"
+    },
+    {
+     "id": "cafe",
+     "name": "Cafe & đi chơi",
+     "icon": "☕",
+     "type": "expense",
+     "jar": "play"
+    },
+    {
+     "id": "shopping",
+     "name": "Mua sắm",
+     "icon": "🛍️",
+     "type": "expense",
+     "jar": "play"
+    },
+    {
+     "id": "travel",
+     "name": "Du lịch",
+     "icon": "✈️",
+     "type": "expense",
+     "jar": "play"
+    },
+    {
+     "id": "fun",
+     "name": "Giải trí",
+     "icon": "🎮",
+     "type": "expense",
+     "jar": "play"
+    },
+    {
+     "id": "gift",
+     "name": "Quà tặng",
+     "icon": "🎁",
+     "type": "expense",
+     "jar": "play"
+    },
+    {
+     "id": "saving",
+     "name": "Gửi tiết kiệm",
+     "icon": "🏦",
+     "type": "expense",
+     "jar": "save"
+    },
+    {
+     "id": "emergency",
+     "name": "Quỹ dự phòng",
+     "icon": "🛟",
+     "type": "expense",
+     "jar": "save"
+    },
+    {
+     "id": "crypto",
+     "name": "Nạp crypto",
+     "icon": "🪙",
+     "type": "expense",
+     "jar": "invest"
+    },
+    {
+     "id": "stock",
+     "name": "Mua CK / quỹ",
+     "icon": "📈",
+     "type": "expense",
+     "jar": "invest"
+    },
+    {
+     "id": "salary",
+     "name": "Lương",
+     "icon": "💼",
+     "type": "income"
+    },
+    {
+     "id": "bonus",
+     "name": "Thưởng",
+     "icon": "🎉",
+     "type": "income"
+    },
+    {
+     "id": "side",
+     "name": "Thu nhập phụ",
+     "icon": "💡",
+     "type": "income"
+    },
+    {
+     "id": "invincome",
+     "name": "Lãi đầu tư",
+     "icon": "📊",
+     "type": "income"
+    },
+    {
+     "id": "otherin",
+     "name": "Thu khác",
+     "icon": "➕",
+     "type": "income"
+    }
+   ],
+   "txs": [
+    {
+     "id": "demo1",
+     "date": "2026-09-01",
+     "type": "expense",
+     "amount": 113000,
+     "cat": "food",
+     "note": "Coffee and banh mi",
+     "acc": "wallet",
+     "u": 1788264000000
+    },
+    {
+     "id": "demo2",
+     "date": "2026-09-01",
+     "type": "expense",
+     "amount": 64000,
+     "cat": "transport",
+     "note": "Fuel",
+     "acc": "wallet",
+     "u": 1788264000000
+    },
+    {
+     "id": "demo3",
+     "date": "2026-09-01",
+     "type": "expense",
+     "amount": 199000,
+     "cat": "cafe",
+     "note": "Pickleball court",
+     "acc": "bank",
+     "u": 1788264000000
+    },
+    {
+     "id": "demo4",
+     "date": "2026-09-02",
+     "type": "expense",
+     "amount": 89000,
+     "cat": "food",
+     "note": "Groceries",
+     "acc": "wallet",
+     "u": 1788350400000
+    },
+    {
+     "id": "demo5",
+     "date": "2026-09-02",
+     "type": "expense",
+     "amount": 42000,
+     "cat": "transport",
+     "note": "Parking",
+     "acc": "wallet",
+     "u": 1788350400000
+    },
+    {
+     "id": "demo6",
+     "date": "2026-09-02",
+     "type": "expense",
+     "amount": 663000,
+     "cat": "shopping",
+     "note": "Books",
+     "acc": "bank",
+     "u": 1788350400000
+    },
+    {
+     "id": "demo7",
+     "date": "2026-09-03",
+     "type": "expense",
+     "amount": 150000,
+     "cat": "cafe",
+     "note": "Pickleball court",
+     "acc": "bank",
+     "u": 1788436800000
+    },
+    {
+     "id": "demo8",
+     "date": "2026-09-04",
+     "type": "expense",
+     "amount": 84000,
+     "cat": "food",
+     "note": "Groceries",
+     "acc": "wallet",
+     "u": 1788523200000
+    },
+    {
+     "id": "demo9",
+     "date": "2026-09-05",
+     "type": "expense",
+     "amount": 63000,
+     "cat": "food",
+     "note": "Lunch",
+     "acc": "wallet",
+     "u": 1788609600000
+    },
+    {
+     "id": "demo10",
+     "date": "2026-09-05",
+     "type": "expense",
+     "amount": 46000,
+     "cat": "transport",
+     "note": "Grab",
+     "acc": "wallet",
+     "u": 1788609600000
+    },
+    {
+     "id": "demo11",
+     "date": "2026-09-06",
+     "type": "expense",
+     "amount": 110000,
+     "cat": "food",
+     "note": "Lunch",
+     "acc": "wallet",
+     "u": 1788696000000
+    },
+    {
+     "id": "demo12",
+     "date": "2026-09-06",
+     "type": "expense",
+     "amount": 54000,
+     "cat": "transport",
+     "note": "Fuel",
+     "acc": "wallet",
+     "u": 1788696000000
+    },
+    {
+     "id": "demo13",
+     "date": "2026-09-06",
+     "type": "expense",
+     "amount": 450000,
+     "cat": "bills",
+     "note": "Electricity",
+     "acc": "bank",
+     "u": 1788696000000
+    },
+    {
+     "id": "demo14",
+     "date": "2026-09-06",
+     "type": "expense",
+     "amount": 250000,
+     "cat": "bills",
+     "note": "Phone and internet",
+     "acc": "bank",
+     "u": 1788696000000
+    },
+    {
+     "id": "demo15",
+     "date": "2026-09-06",
+     "type": "expense",
+     "amount": 2000000,
+     "cat": "debtpay",
+     "note": "Laptop installment",
+     "acc": "bank",
+     "u": 1788696000000
+    },
+    {
+     "id": "demo16",
+     "date": "2026-09-06",
+     "type": "expense",
+     "amount": 5000000,
+     "cat": "saving",
+     "note": "Move to savings",
+     "acc": "bank",
+     "u": 1788696000000
+    },
+    {
+     "id": "demo17",
+     "date": "2026-09-06",
+     "type": "expense",
+     "amount": 4000000,
+     "cat": "stock",
+     "note": "Monthly index fund buy",
+     "acc": "bank",
+     "u": 1788696000000
+    },
+    {
+     "id": "demo18",
+     "date": "2026-09-06",
+     "type": "expense",
+     "amount": 3000000,
+     "cat": "family",
+     "note": "Send to parents",
+     "acc": "bank",
+     "u": 1788696000000
+    },
+    {
+     "id": "demo19",
+     "date": "2026-09-07",
+     "type": "expense",
+     "amount": 42000,
+     "cat": "transport",
+     "note": "Fuel",
+     "acc": "wallet",
+     "u": 1788782400000
+    },
+    {
+     "id": "demo20",
+     "date": "2026-09-08",
+     "type": "expense",
+     "amount": 49000,
+     "cat": "food",
+     "note": "Coffee and banh mi",
+     "acc": "wallet",
+     "u": 1788868800000
+    },
+    {
+     "id": "demo21",
+     "date": "2026-09-08",
+     "type": "expense",
+     "amount": 42000,
+     "cat": "transport",
+     "note": "Fuel",
+     "acc": "wallet",
+     "u": 1788868800000
+    },
+    {
+     "id": "demo22",
+     "date": "2026-09-08",
+     "type": "expense",
+     "amount": 154000,
+     "cat": "cafe",
+     "note": "Movie night",
+     "acc": "bank",
+     "u": 1788868800000
+    },
+    {
+     "id": "demo23",
+     "date": "2026-09-09",
+     "type": "expense",
+     "amount": 72000,
+     "cat": "transport",
+     "note": "Fuel",
+     "acc": "wallet",
+     "u": 1788955200000
+    },
+    {
+     "id": "demo24",
+     "date": "2026-09-10",
+     "type": "expense",
+     "amount": 94000,
+     "cat": "food",
+     "note": "Groceries",
+     "acc": "wallet",
+     "u": 1789041600000
+    },
+    {
+     "id": "demo25",
+     "date": "2026-09-10",
+     "type": "expense",
+     "amount": 62000,
+     "cat": "transport",
+     "note": "Grab",
+     "acc": "wallet",
+     "u": 1789041600000
+    },
+    {
+     "id": "demo26",
+     "date": "2026-09-11",
+     "type": "expense",
+     "amount": 68000,
+     "cat": "food",
+     "note": "Groceries",
+     "acc": "wallet",
+     "u": 1789128000000
+    },
+    {
+     "id": "demo27",
+     "date": "2026-09-11",
+     "type": "expense",
+     "amount": 213000,
+     "cat": "cafe",
+     "note": "Coffee with friends",
+     "acc": "bank",
+     "u": 1789128000000
+    },
+    {
+     "id": "demo28",
+     "date": "2026-09-12",
+     "type": "expense",
+     "amount": 42000,
+     "cat": "food",
+     "note": "Groceries",
+     "acc": "wallet",
+     "u": 1789214400000
+    },
+    {
+     "id": "demo29",
+     "date": "2026-09-12",
+     "type": "expense",
+     "amount": 58000,
+     "cat": "transport",
+     "note": "Grab",
+     "acc": "wallet",
+     "u": 1789214400000
+    },
+    {
+     "id": "demo30",
+     "date": "2026-09-13",
+     "type": "expense",
+     "amount": 113000,
+     "cat": "food",
+     "note": "Groceries",
+     "acc": "wallet",
+     "u": 1789300800000
+    },
+    {
+     "id": "demo31",
+     "date": "2026-09-14",
+     "type": "expense",
+     "amount": 58000,
+     "cat": "food",
+     "note": "Lunch",
+     "acc": "wallet",
+     "u": 1789387200000
+    },
+    {
+     "id": "demo32",
+     "date": "2026-09-14",
+     "type": "expense",
+     "amount": 25000,
+     "cat": "transport",
+     "note": "Grab",
+     "acc": "wallet",
+     "u": 1789387200000
+    },
+    {
+     "id": "demo33",
+     "date": "2026-09-15",
+     "type": "expense",
+     "amount": 77000,
+     "cat": "food",
+     "note": "Dinner",
+     "acc": "wallet",
+     "u": 1789473600000
+    },
+    {
+     "id": "demo34",
+     "date": "2026-09-15",
+     "type": "expense",
+     "amount": 73000,
+     "cat": "transport",
+     "note": "Grab",
+     "acc": "wallet",
+     "u": 1789473600000
+    },
+    {
+     "id": "demo35",
+     "date": "2026-09-16",
+     "type": "expense",
+     "amount": 77000,
+     "cat": "food",
+     "note": "Lunch",
+     "acc": "wallet",
+     "u": 1789560000000
+    },
+    {
+     "id": "demo36",
+     "date": "2026-09-17",
+     "type": "expense",
+     "amount": 112000,
+     "cat": "food",
+     "note": "Lunch",
+     "acc": "wallet",
+     "u": 1789646400000
+    },
+    {
+     "id": "demo37",
+     "date": "2026-09-18",
+     "type": "expense",
+     "amount": 54000,
+     "cat": "food",
+     "note": "Lunch",
+     "acc": "wallet",
+     "u": 1789732800000
+    },
+    {
+     "id": "demo38",
+     "date": "2026-09-18",
+     "type": "expense",
+     "amount": 203000,
+     "cat": "cafe",
+     "note": "Pickleball court",
+     "acc": "bank",
+     "u": 1789732800000
+    },
+    {
+     "id": "demo39",
+     "date": "2026-09-19",
+     "type": "expense",
+     "amount": 38000,
+     "cat": "food",
+     "note": "Lunch",
+     "acc": "wallet",
+     "u": 1789819200000
+    },
+    {
+     "id": "demo40",
+     "date": "2026-09-19",
+     "type": "expense",
+     "amount": 186000,
+     "cat": "cafe",
+     "note": "Pickleball court",
+     "acc": "bank",
+     "u": 1789819200000
+    },
+    {
+     "id": "demo41",
+     "date": "2026-09-19",
+     "type": "expense",
+     "amount": 812000,
+     "cat": "shopping",
+     "note": "Household items",
+     "acc": "bank",
+     "u": 1789819200000
+    },
+    {
+     "id": "demo42",
+     "date": "2026-09-20",
+     "type": "income",
+     "amount": 4183000,
+     "cat": "side",
+     "note": "Freelance project",
+     "acc": "bank",
+     "u": 1789905600000
+    },
+    {
+     "id": "demo43",
+     "date": "2026-09-21",
+     "type": "expense",
+     "amount": 69000,
+     "cat": "food",
+     "note": "Lunch",
+     "acc": "wallet",
+     "u": 1789992000000
+    },
+    {
+     "id": "demo44",
+     "date": "2026-09-21",
+     "type": "expense",
+     "amount": 73000,
+     "cat": "transport",
+     "note": "Fuel",
+     "acc": "wallet",
+     "u": 1789992000000
+    },
+    {
+     "id": "demo45",
+     "date": "2026-09-22",
+     "type": "expense",
+     "amount": 63000,
+     "cat": "food",
+     "note": "Dinner",
+     "acc": "wallet",
+     "u": 1790078400000
+    },
+    {
+     "id": "demo46",
+     "date": "2026-09-22",
+     "type": "expense",
+     "amount": 32000,
+     "cat": "transport",
+     "note": "Grab",
+     "acc": "wallet",
+     "u": 1790078400000
+    },
+    {
+     "id": "demo47",
+     "date": "2026-09-23",
+     "type": "expense",
+     "amount": 109000,
+     "cat": "food",
+     "note": "Groceries",
+     "acc": "wallet",
+     "u": 1790164800000
+    },
+    {
+     "id": "demo48",
+     "date": "2026-09-23",
+     "type": "expense",
+     "amount": 59000,
+     "cat": "transport",
+     "note": "Grab",
+     "acc": "wallet",
+     "u": 1790164800000
+    },
+    {
+     "id": "demo49",
+     "date": "2026-09-24",
+     "type": "expense",
+     "amount": 115000,
+     "cat": "food",
+     "note": "Coffee and banh mi",
+     "acc": "wallet",
+     "u": 1790251200000
+    },
+    {
+     "id": "demo50",
+     "date": "2026-09-24",
+     "type": "expense",
+     "amount": 47000,
+     "cat": "transport",
+     "note": "Grab",
+     "acc": "wallet",
+     "u": 1790251200000
+    },
+    {
+     "id": "demo51",
+     "date": "2026-09-25",
+     "type": "expense",
+     "amount": 78000,
+     "cat": "food",
+     "note": "Groceries",
+     "acc": "wallet",
+     "u": 1790337600000
+    },
+    {
+     "id": "demo52",
+     "date": "2026-09-25",
+     "type": "expense",
+     "amount": 65000,
+     "cat": "transport",
+     "note": "Grab",
+     "acc": "wallet",
+     "u": 1790337600000
+    },
+    {
+     "id": "demo53",
+     "date": "2026-09-25",
+     "type": "expense",
+     "amount": 156000,
+     "cat": "cafe",
+     "note": "Coffee with friends",
+     "acc": "bank",
+     "u": 1790337600000
+    },
+    {
+     "id": "demo54",
+     "date": "2026-09-26",
+     "type": "expense",
+     "amount": 55000,
+     "cat": "food",
+     "note": "Dinner",
+     "acc": "wallet",
+     "u": 1790424000000
+    },
+    {
+     "id": "demo55",
+     "date": "2026-09-26",
+     "type": "expense",
+     "amount": 25000,
+     "cat": "transport",
+     "note": "Parking",
+     "acc": "wallet",
+     "u": 1790424000000
+    },
+    {
+     "id": "demo56",
+     "date": "2026-09-27",
+     "type": "expense",
+     "amount": 721000,
+     "cat": "shopping",
+     "note": "Books",
+     "acc": "bank",
+     "u": 1790510400000
+    },
+    {
+     "id": "demo57",
+     "date": "2026-09-28",
+     "type": "expense",
+     "amount": 111000,
+     "cat": "food",
+     "note": "Lunch",
+     "acc": "wallet",
+     "u": 1790596800000
+    },
+    {
+     "id": "demo58",
+     "date": "2026-09-28",
+     "type": "expense",
+     "amount": 25000,
+     "cat": "transport",
+     "note": "Grab",
+     "acc": "wallet",
+     "u": 1790596800000
+    },
+    {
+     "id": "demo59",
+     "date": "2026-09-28",
+     "type": "expense",
+     "amount": 47000,
+     "cat": "cafe",
+     "note": "Movie night",
+     "acc": "bank",
+     "u": 1790596800000
+    },
+    {
+     "id": "demo60",
+     "date": "2026-09-29",
+     "type": "expense",
+     "amount": 46000,
+     "cat": "food",
+     "note": "Lunch",
+     "acc": "wallet",
+     "u": 1790683200000
+    },
+    {
+     "id": "demo61",
+     "date": "2026-09-29",
+     "type": "expense",
+     "amount": 139000,
+     "cat": "cafe",
+     "note": "Pickleball court",
+     "acc": "bank",
+     "u": 1790683200000
+    },
+    {
+     "id": "demo62",
+     "date": "2026-09-30",
+     "type": "expense",
+     "amount": 101000,
+     "cat": "food",
+     "note": "Coffee and banh mi",
+     "acc": "wallet",
+     "u": 1790769600000
+    },
+    {
+     "id": "demo63",
+     "date": "2026-09-30",
+     "type": "expense",
+     "amount": 24000,
+     "cat": "transport",
+     "note": "Grab",
+     "acc": "wallet",
+     "u": 1790769600000
+    },
+    {
+     "id": "demo64",
+     "date": "2026-10-01",
+     "type": "expense",
+     "amount": 114000,
+     "cat": "food",
+     "note": "Dinner",
+     "acc": "wallet",
+     "u": 1790856000000
+    },
+    {
+     "id": "demo65",
+     "date": "2026-10-01",
+     "type": "expense",
+     "amount": 33000,
+     "cat": "transport",
+     "note": "Fuel",
+     "acc": "wallet",
+     "u": 1790856000000
+    },
+    {
+     "id": "demo66",
+     "date": "2026-10-01",
+     "type": "expense",
+     "amount": 61000,
+     "cat": "cafe",
+     "note": "Coffee with friends",
+     "acc": "bank",
+     "u": 1790856000000
+    },
+    {
+     "id": "demo67",
+     "date": "2026-10-02",
+     "type": "expense",
+     "amount": 76000,
+     "cat": "food",
+     "note": "Groceries",
+     "acc": "wallet",
+     "u": 1790942400000
+    },
+    {
+     "id": "demo68",
+     "date": "2026-10-02",
+     "type": "expense",
+     "amount": 45000,
+     "cat": "transport",
+     "note": "Grab",
+     "acc": "wallet",
+     "u": 1790942400000
+    },
+    {
+     "id": "demo69",
+     "date": "2026-10-02",
+     "type": "expense",
+     "amount": 46000,
+     "cat": "cafe",
+     "note": "Movie night",
+     "acc": "bank",
+     "u": 1790942400000
+    },
+    {
+     "id": "demo70",
+     "date": "2026-10-03",
+     "type": "expense",
+     "amount": 114000,
+     "cat": "food",
+     "note": "Groceries",
+     "acc": "wallet",
+     "u": 1791028800000
+    },
+    {
+     "id": "demo71",
+     "date": "2026-10-05",
+     "type": "expense",
+     "amount": 70000,
+     "cat": "food",
+     "note": "Coffee and banh mi",
+     "acc": "wallet",
+     "u": 1791201600000
+    },
+    {
+     "id": "demo72",
+     "date": "2026-10-05",
+     "type": "expense",
+     "amount": 54000,
+     "cat": "transport",
+     "note": "Parking",
+     "acc": "wallet",
+     "u": 1791201600000
+    },
+    {
+     "id": "demo73",
+     "date": "2026-10-06",
+     "type": "expense",
+     "amount": 110000,
+     "cat": "food",
+     "note": "Groceries",
+     "acc": "wallet",
+     "u": 1791288000000
+    },
+    {
+     "id": "demo74",
+     "date": "2026-10-06",
+     "type": "expense",
+     "amount": 450000,
+     "cat": "bills",
+     "note": "Electricity",
+     "acc": "bank",
+     "u": 1791288000000
+    },
+    {
+     "id": "demo75",
+     "date": "2026-10-06",
+     "type": "expense",
+     "amount": 250000,
+     "cat": "bills",
+     "note": "Phone and internet",
+     "acc": "bank",
+     "u": 1791288000000
+    },
+    {
+     "id": "demo76",
+     "date": "2026-10-06",
+     "type": "expense",
+     "amount": 2000000,
+     "cat": "debtpay",
+     "note": "Laptop installment",
+     "acc": "bank",
+     "u": 1791288000000
+    },
+    {
+     "id": "demo77",
+     "date": "2026-10-06",
+     "type": "expense",
+     "amount": 5000000,
+     "cat": "saving",
+     "note": "Move to savings",
+     "acc": "bank",
+     "u": 1791288000000
+    },
+    {
+     "id": "demo78",
+     "date": "2026-10-06",
+     "type": "expense",
+     "amount": 4000000,
+     "cat": "stock",
+     "note": "Monthly index fund buy",
+     "acc": "bank",
+     "u": 1791288000000
+    },
+    {
+     "id": "demo79",
+     "date": "2026-10-06",
+     "type": "expense",
+     "amount": 3000000,
+     "cat": "family",
+     "note": "Send to parents",
+     "acc": "bank",
+     "u": 1791288000000
+    },
+    {
+     "id": "demo80",
+     "date": "2026-10-07",
+     "type": "expense",
+     "amount": 407000,
+     "cat": "shopping",
+     "note": "Household items",
+     "acc": "bank",
+     "u": 1791374400000
+    },
+    {
+     "id": "demo81",
+     "date": "2026-10-08",
+     "type": "expense",
+     "amount": 98000,
+     "cat": "food",
+     "note": "Groceries",
+     "acc": "wallet",
+     "u": 1791460800000
+    },
+    {
+     "id": "demo82",
+     "date": "2026-10-08",
+     "type": "expense",
+     "amount": 94000,
+     "cat": "cafe",
+     "note": "Pickleball court",
+     "acc": "bank",
+     "u": 1791460800000
+    },
+    {
+     "id": "demo83",
+     "date": "2026-10-10",
+     "type": "expense",
+     "amount": 73000,
+     "cat": "food",
+     "note": "Groceries",
+     "acc": "wallet",
+     "u": 1791633600000
+    },
+    {
+     "id": "demo84",
+     "date": "2026-10-11",
+     "type": "expense",
+     "amount": 72000,
+     "cat": "food",
+     "note": "Coffee and banh mi",
+     "acc": "wallet",
+     "u": 1791720000000
+    },
+    {
+     "id": "demo85",
+     "date": "2026-10-11",
+     "type": "expense",
+     "amount": 55000,
+     "cat": "transport",
+     "note": "Grab",
+     "acc": "wallet",
+     "u": 1791720000000
+    },
+    {
+     "id": "demo86",
+     "date": "2026-10-12",
+     "type": "expense",
+     "amount": 93000,
+     "cat": "food",
+     "note": "Groceries",
+     "acc": "wallet",
+     "u": 1791806400000
+    },
+    {
+     "id": "demo87",
+     "date": "2026-10-12",
+     "type": "expense",
+     "amount": 38000,
+     "cat": "transport",
+     "note": "Parking",
+     "acc": "wallet",
+     "u": 1791806400000
+    },
+    {
+     "id": "demo88",
+     "date": "2026-10-12",
+     "type": "expense",
+     "amount": 72000,
+     "cat": "cafe",
+     "note": "Movie night",
+     "acc": "bank",
+     "u": 1791806400000
+    },
+    {
+     "id": "demo89",
+     "date": "2026-10-12",
+     "type": "expense",
+     "amount": 670000,
+     "cat": "shopping",
+     "note": "Household items",
+     "acc": "bank",
+     "u": 1791806400000
+    },
+    {
+     "id": "demo90",
+     "date": "2026-10-13",
+     "type": "expense",
+     "amount": 53000,
+     "cat": "food",
+     "note": "Groceries",
+     "acc": "wallet",
+     "u": 1791892800000
+    },
+    {
+     "id": "demo91",
+     "date": "2026-10-13",
+     "type": "expense",
+     "amount": 69000,
+     "cat": "cafe",
+     "note": "Movie night",
+     "acc": "bank",
+     "u": 1791892800000
+    },
+    {
+     "id": "demo92",
+     "date": "2026-10-13",
+     "type": "expense",
+     "amount": 759000,
+     "cat": "shopping",
+     "note": "Books",
+     "acc": "bank",
+     "u": 1791892800000
+    },
+    {
+     "id": "demo93",
+     "date": "2026-10-14",
+     "type": "expense",
+     "amount": 46000,
+     "cat": "food",
+     "note": "Coffee and banh mi",
+     "acc": "wallet",
+     "u": 1791979200000
+    },
+    {
+     "id": "demo94",
+     "date": "2026-10-15",
+     "type": "expense",
+     "amount": 101000,
+     "cat": "food",
+     "note": "Dinner",
+     "acc": "wallet",
+     "u": 1792065600000
+    },
+    {
+     "id": "demo95",
+     "date": "2026-10-16",
+     "type": "expense",
+     "amount": 87000,
+     "cat": "food",
+     "note": "Lunch",
+     "acc": "wallet",
+     "u": 1792152000000
+    },
+    {
+     "id": "demo96",
+     "date": "2026-10-16",
+     "type": "expense",
+     "amount": 91000,
+     "cat": "cafe",
+     "note": "Movie night",
+     "acc": "bank",
+     "u": 1792152000000
+    },
+    {
+     "id": "demo97",
+     "date": "2026-10-17",
+     "type": "expense",
+     "amount": 55000,
+     "cat": "food",
+     "note": "Groceries",
+     "acc": "wallet",
+     "u": 1792238400000
+    },
+    {
+     "id": "demo98",
+     "date": "2026-10-17",
+     "type": "expense",
+     "amount": 61000,
+     "cat": "transport",
+     "note": "Fuel",
+     "acc": "wallet",
+     "u": 1792238400000
+    },
+    {
+     "id": "demo99",
+     "date": "2026-10-18",
+     "type": "expense",
+     "amount": 44000,
+     "cat": "food",
+     "note": "Groceries",
+     "acc": "wallet",
+     "u": 1792324800000
+    },
+    {
+     "id": "demo100",
+     "date": "2026-10-19",
+     "type": "expense",
+     "amount": 102000,
+     "cat": "food",
+     "note": "Dinner",
+     "acc": "wallet",
+     "u": 1792411200000
+    },
+    {
+     "id": "demo101",
+     "date": "2026-10-20",
+     "type": "expense",
+     "amount": 48000,
+     "cat": "food",
+     "note": "Lunch",
+     "acc": "wallet",
+     "u": 1792497600000
+    },
+    {
+     "id": "demo102",
+     "date": "2026-10-20",
+     "type": "expense",
+     "amount": 208000,
+     "cat": "shopping",
+     "note": "Running shoes",
+     "acc": "bank",
+     "u": 1792497600000
+    },
+    {
+     "id": "demo103",
+     "date": "2026-10-21",
+     "type": "expense",
+     "amount": 116000,
+     "cat": "food",
+     "note": "Coffee and banh mi",
+     "acc": "wallet",
+     "u": 1792584000000
+    },
+    {
+     "id": "demo104",
+     "date": "2026-10-21",
+     "type": "expense",
+     "amount": 22000,
+     "cat": "transport",
+     "note": "Fuel",
+     "acc": "wallet",
+     "u": 1792584000000
+    },
+    {
+     "id": "demo105",
+     "date": "2026-10-22",
+     "type": "expense",
+     "amount": 76000,
+     "cat": "food",
+     "note": "Lunch",
+     "acc": "wallet",
+     "u": 1792670400000
+    },
+    {
+     "id": "demo106",
+     "date": "2026-10-22",
+     "type": "expense",
+     "amount": 23000,
+     "cat": "transport",
+     "note": "Grab",
+     "acc": "wallet",
+     "u": 1792670400000
+    },
+    {
+     "id": "demo107",
+     "date": "2026-10-23",
+     "type": "expense",
+     "amount": 97000,
+     "cat": "food",
+     "note": "Dinner",
+     "acc": "wallet",
+     "u": 1792756800000
+    },
+    {
+     "id": "demo108",
+     "date": "2026-10-25",
+     "type": "expense",
+     "amount": 103000,
+     "cat": "food",
+     "note": "Lunch",
+     "acc": "wallet",
+     "u": 1792929600000
+    },
+    {
+     "id": "demo109",
+     "date": "2026-10-25",
+     "type": "expense",
+     "amount": 64000,
+     "cat": "transport",
+     "note": "Fuel",
+     "acc": "wallet",
+     "u": 1792929600000
+    },
+    {
+     "id": "demo110",
+     "date": "2026-10-26",
+     "type": "expense",
+     "amount": 77000,
+     "cat": "food",
+     "note": "Lunch",
+     "acc": "wallet",
+     "u": 1793016000000
+    },
+    {
+     "id": "demo111",
+     "date": "2026-10-26",
+     "type": "expense",
+     "amount": 25000,
+     "cat": "transport",
+     "note": "Fuel",
+     "acc": "wallet",
+     "u": 1793016000000
+    },
+    {
+     "id": "demo112",
+     "date": "2026-10-26",
+     "type": "expense",
+     "amount": 86000,
+     "cat": "cafe",
+     "note": "Movie night",
+     "acc": "bank",
+     "u": 1793016000000
+    },
+    {
+     "id": "demo113",
+     "date": "2026-10-27",
+     "type": "expense",
+     "amount": 35000,
+     "cat": "food",
+     "note": "Groceries",
+     "acc": "wallet",
+     "u": 1793102400000
+    },
+    {
+     "id": "demo114",
+     "date": "2026-10-27",
+     "type": "expense",
+     "amount": 202000,
+     "cat": "cafe",
+     "note": "Coffee with friends",
+     "acc": "bank",
+     "u": 1793102400000
+    },
+    {
+     "id": "demo115",
+     "date": "2026-10-28",
+     "type": "expense",
+     "amount": 249000,
+     "cat": "cafe",
+     "note": "Coffee with friends",
+     "acc": "bank",
+     "u": 1793188800000
+    },
+    {
+     "id": "demo116",
+     "date": "2026-10-29",
+     "type": "expense",
+     "amount": 38000,
+     "cat": "food",
+     "note": "Lunch",
+     "acc": "wallet",
+     "u": 1793275200000
+    },
+    {
+     "id": "demo117",
+     "date": "2026-10-30",
+     "type": "expense",
+     "amount": 104000,
+     "cat": "food",
+     "note": "Coffee and banh mi",
+     "acc": "wallet",
+     "u": 1793361600000
+    },
+    {
+     "id": "demo118",
+     "date": "2026-10-30",
+     "type": "expense",
+     "amount": 38000,
+     "cat": "transport",
+     "note": "Grab",
+     "acc": "wallet",
+     "u": 1793361600000
+    },
+    {
+     "id": "demo119",
+     "date": "2026-10-31",
+     "type": "expense",
+     "amount": 77000,
+     "cat": "food",
+     "note": "Groceries",
+     "acc": "wallet",
+     "u": 1793448000000
+    },
+    {
+     "id": "demo120",
+     "date": "2026-11-01",
+     "type": "expense",
+     "amount": 191000,
+     "cat": "cafe",
+     "note": "Coffee with friends",
+     "acc": "bank",
+     "u": 1793534400000
+    },
+    {
+     "id": "demo121",
+     "date": "2026-11-02",
+     "type": "expense",
+     "amount": 107000,
+     "cat": "food",
+     "note": "Dinner",
+     "acc": "wallet",
+     "u": 1793620800000
+    },
+    {
+     "id": "demo122",
+     "date": "2026-11-03",
+     "type": "expense",
+     "amount": 39000,
+     "cat": "food",
+     "note": "Lunch",
+     "acc": "wallet",
+     "u": 1793707200000
+    },
+    {
+     "id": "demo123",
+     "date": "2026-11-03",
+     "type": "expense",
+     "amount": 21000,
+     "cat": "transport",
+     "note": "Fuel",
+     "acc": "wallet",
+     "u": 1793707200000
+    },
+    {
+     "id": "demo124",
+     "date": "2026-11-04",
+     "type": "expense",
+     "amount": 109000,
+     "cat": "food",
+     "note": "Groceries",
+     "acc": "wallet",
+     "u": 1793793600000
+    },
+    {
+     "id": "demo125",
+     "date": "2026-11-04",
+     "type": "expense",
+     "amount": 54000,
+     "cat": "transport",
+     "note": "Fuel",
+     "acc": "wallet",
+     "u": 1793793600000
+    },
+    {
+     "id": "demo126",
+     "date": "2026-11-05",
+     "type": "expense",
+     "amount": 79000,
+     "cat": "food",
+     "note": "Coffee and banh mi",
+     "acc": "wallet",
+     "u": 1793880000000
+    },
+    {
+     "id": "demo127",
+     "date": "2026-11-05",
+     "type": "expense",
+     "amount": 35000,
+     "cat": "transport",
+     "note": "Parking",
+     "acc": "wallet",
+     "u": 1793880000000
+    },
+    {
+     "id": "demo128",
+     "date": "2026-11-06",
+     "type": "expense",
+     "amount": 87000,
+     "cat": "food",
+     "note": "Dinner",
+     "acc": "wallet",
+     "u": 1793966400000
+    },
+    {
+     "id": "demo129",
+     "date": "2026-11-06",
+     "type": "expense",
+     "amount": 450000,
+     "cat": "bills",
+     "note": "Electricity",
+     "acc": "bank",
+     "u": 1793966400000
+    },
+    {
+     "id": "demo130",
+     "date": "2026-11-06",
+     "type": "expense",
+     "amount": 250000,
+     "cat": "bills",
+     "note": "Phone and internet",
+     "acc": "bank",
+     "u": 1793966400000
+    },
+    {
+     "id": "demo131",
+     "date": "2026-11-06",
+     "type": "expense",
+     "amount": 2000000,
+     "cat": "debtpay",
+     "note": "Laptop installment",
+     "acc": "bank",
+     "u": 1793966400000
+    },
+    {
+     "id": "demo132",
+     "date": "2026-11-06",
+     "type": "expense",
+     "amount": 5000000,
+     "cat": "saving",
+     "note": "Move to savings",
+     "acc": "bank",
+     "u": 1793966400000
+    },
+    {
+     "id": "demo133",
+     "date": "2026-11-06",
+     "type": "expense",
+     "amount": 4000000,
+     "cat": "stock",
+     "note": "Monthly index fund buy",
+     "acc": "bank",
+     "u": 1793966400000
+    },
+    {
+     "id": "demo134",
+     "date": "2026-11-06",
+     "type": "expense",
+     "amount": 3000000,
+     "cat": "family",
+     "note": "Send to parents",
+     "acc": "bank",
+     "u": 1793966400000
+    },
+    {
+     "id": "demo135",
+     "date": "2026-11-07",
+     "type": "expense",
+     "amount": 84000,
+     "cat": "food",
+     "note": "Dinner",
+     "acc": "wallet",
+     "u": 1794052800000
+    },
+    {
+     "id": "demo136",
+     "date": "2026-11-07",
+     "type": "expense",
+     "amount": 88000,
+     "cat": "cafe",
+     "note": "Coffee with friends",
+     "acc": "bank",
+     "u": 1794052800000
+    },
+    {
+     "id": "demo137",
+     "date": "2026-11-08",
+     "type": "expense",
+     "amount": 109000,
+     "cat": "food",
+     "note": "Dinner",
+     "acc": "wallet",
+     "u": 1794139200000
+    },
+    {
+     "id": "demo138",
+     "date": "2026-11-08",
+     "type": "expense",
+     "amount": 41000,
+     "cat": "transport",
+     "note": "Fuel",
+     "acc": "wallet",
+     "u": 1794139200000
+    },
+    {
+     "id": "demo139",
+     "date": "2026-11-08",
+     "type": "expense",
+     "amount": 77000,
+     "cat": "cafe",
+     "note": "Coffee with friends",
+     "acc": "bank",
+     "u": 1794139200000
+    },
+    {
+     "id": "demo140",
+     "date": "2026-11-09",
+     "type": "expense",
+     "amount": 43000,
+     "cat": "food",
+     "note": "Dinner",
+     "acc": "wallet",
+     "u": 1794225600000
+    },
+    {
+     "id": "demo141",
+     "date": "2026-11-09",
+     "type": "expense",
+     "amount": 47000,
+     "cat": "transport",
+     "note": "Grab",
+     "acc": "wallet",
+     "u": 1794225600000
+    },
+    {
+     "id": "demo142",
+     "date": "2026-11-10",
+     "type": "expense",
+     "amount": 45000,
+     "cat": "food",
+     "note": "Lunch",
+     "acc": "wallet",
+     "u": 1794312000000
+    },
+    {
+     "id": "demo143",
+     "date": "2026-11-10",
+     "type": "expense",
+     "amount": 32000,
+     "cat": "transport",
+     "note": "Fuel",
+     "acc": "wallet",
+     "u": 1794312000000
+    },
+    {
+     "id": "demo144",
+     "date": "2026-11-11",
+     "type": "expense",
+     "amount": 77000,
+     "cat": "food",
+     "note": "Groceries",
+     "acc": "wallet",
+     "u": 1794398400000
+    },
+    {
+     "id": "demo145",
+     "date": "2026-11-11",
+     "type": "expense",
+     "amount": 173000,
+     "cat": "cafe",
+     "note": "Pickleball court",
+     "acc": "bank",
+     "u": 1794398400000
+    },
+    {
+     "id": "demo146",
+     "date": "2026-11-12",
+     "type": "expense",
+     "amount": 117000,
+     "cat": "food",
+     "note": "Coffee and banh mi",
+     "acc": "wallet",
+     "u": 1794484800000
+    },
+    {
+     "id": "demo147",
+     "date": "2026-11-12",
+     "type": "expense",
+     "amount": 66000,
+     "cat": "cafe",
+     "note": "Coffee with friends",
+     "acc": "bank",
+     "u": 1794484800000
+    },
+    {
+     "id": "demo148",
+     "date": "2026-11-13",
+     "type": "expense",
+     "amount": 96000,
+     "cat": "food",
+     "note": "Dinner",
+     "acc": "wallet",
+     "u": 1794571200000
+    },
+    {
+     "id": "demo149",
+     "date": "2026-11-13",
+     "type": "expense",
+     "amount": 52000,
+     "cat": "transport",
+     "note": "Parking",
+     "acc": "wallet",
+     "u": 1794571200000
+    },
+    {
+     "id": "demo150",
+     "date": "2026-11-13",
+     "type": "expense",
+     "amount": 211000,
+     "cat": "cafe",
+     "note": "Pickleball court",
+     "acc": "bank",
+     "u": 1794571200000
+    },
+    {
+     "id": "demo151",
+     "date": "2026-11-14",
+     "type": "expense",
+     "amount": 22000,
+     "cat": "transport",
+     "note": "Parking",
+     "acc": "wallet",
+     "u": 1794657600000
+    },
+    {
+     "id": "demo152",
+     "date": "2026-11-15",
+     "type": "expense",
+     "amount": 93000,
+     "cat": "food",
+     "note": "Lunch",
+     "acc": "wallet",
+     "u": 1794744000000
+    },
+    {
+     "id": "demo153",
+     "date": "2026-11-16",
+     "type": "expense",
+     "amount": 83000,
+     "cat": "food",
+     "note": "Lunch",
+     "acc": "wallet",
+     "u": 1794830400000
+    },
+    {
+     "id": "demo154",
+     "date": "2026-11-17",
+     "type": "expense",
+     "amount": 108000,
+     "cat": "food",
+     "note": "Dinner",
+     "acc": "wallet",
+     "u": 1794916800000
+    },
+    {
+     "id": "demo155",
+     "date": "2026-11-17",
+     "type": "expense",
+     "amount": 198000,
+     "cat": "cafe",
+     "note": "Pickleball court",
+     "acc": "bank",
+     "u": 1794916800000
+    },
+    {
+     "id": "demo156",
+     "date": "2026-11-18",
+     "type": "expense",
+     "amount": 52000,
+     "cat": "food",
+     "note": "Lunch",
+     "acc": "wallet",
+     "u": 1795003200000
+    },
+    {
+     "id": "demo157",
+     "date": "2026-11-18",
+     "type": "expense",
+     "amount": 46000,
+     "cat": "transport",
+     "note": "Grab",
+     "acc": "wallet",
+     "u": 1795003200000
+    },
+    {
+     "id": "demo158",
+     "date": "2026-11-19",
+     "type": "expense",
+     "amount": 42000,
+     "cat": "food",
+     "note": "Coffee and banh mi",
+     "acc": "wallet",
+     "u": 1795089600000
+    },
+    {
+     "id": "demo159",
+     "date": "2026-11-20",
+     "type": "expense",
+     "amount": 41000,
+     "cat": "food",
+     "note": "Coffee and banh mi",
+     "acc": "wallet",
+     "u": 1795176000000
+    },
+    {
+     "id": "demo160",
+     "date": "2026-11-20",
+     "type": "expense",
+     "amount": 58000,
+     "cat": "transport",
+     "note": "Fuel",
+     "acc": "wallet",
+     "u": 1795176000000
+    },
+    {
+     "id": "demo161",
+     "date": "2026-11-21",
+     "type": "expense",
+     "amount": 115000,
+     "cat": "food",
+     "note": "Coffee and banh mi",
+     "acc": "wallet",
+     "u": 1795262400000
+    },
+    {
+     "id": "demo162",
+     "date": "2026-11-22",
+     "type": "expense",
+     "amount": 88000,
+     "cat": "food",
+     "note": "Lunch",
+     "acc": "wallet",
+     "u": 1795348800000
+    },
+    {
+     "id": "demo163",
+     "date": "2026-11-22",
+     "type": "expense",
+     "amount": 22000,
+     "cat": "transport",
+     "note": "Parking",
+     "acc": "wallet",
+     "u": 1795348800000
+    },
+    {
+     "id": "demo164",
+     "date": "2026-11-22",
+     "type": "expense",
+     "amount": 94000,
+     "cat": "cafe",
+     "note": "Movie night",
+     "acc": "bank",
+     "u": 1795348800000
+    },
+    {
+     "id": "demo165",
+     "date": "2026-11-23",
+     "type": "expense",
+     "amount": 47000,
+     "cat": "food",
+     "note": "Groceries",
+     "acc": "wallet",
+     "u": 1795435200000
+    },
+    {
+     "id": "demo166",
+     "date": "2026-11-23",
+     "type": "expense",
+     "amount": 57000,
+     "cat": "transport",
+     "note": "Parking",
+     "acc": "wallet",
+     "u": 1795435200000
+    },
+    {
+     "id": "demo167",
+     "date": "2026-11-23",
+     "type": "expense",
+     "amount": 214000,
+     "cat": "cafe",
+     "note": "Pickleball court",
+     "acc": "bank",
+     "u": 1795435200000
+    },
+    {
+     "id": "demo168",
+     "date": "2026-11-24",
+     "type": "expense",
+     "amount": 31000,
+     "cat": "transport",
+     "note": "Grab",
+     "acc": "wallet",
+     "u": 1795521600000
+    },
+    {
+     "id": "demo169",
+     "date": "2026-11-25",
+     "type": "expense",
+     "amount": 79000,
+     "cat": "food",
+     "note": "Groceries",
+     "acc": "wallet",
+     "u": 1795608000000
+    },
+    {
+     "id": "demo170",
+     "date": "2026-11-25",
+     "type": "expense",
+     "amount": 236000,
+     "cat": "shopping",
+     "note": "Books",
+     "acc": "bank",
+     "u": 1795608000000
+    },
+    {
+     "id": "demo171",
+     "date": "2026-11-26",
+     "type": "expense",
+     "amount": 42000,
+     "cat": "food",
+     "note": "Coffee and banh mi",
+     "acc": "wallet",
+     "u": 1795694400000
+    },
+    {
+     "id": "demo172",
+     "date": "2026-11-26",
+     "type": "expense",
+     "amount": 66000,
+     "cat": "transport",
+     "note": "Parking",
+     "acc": "wallet",
+     "u": 1795694400000
+    },
+    {
+     "id": "demo173",
+     "date": "2026-11-28",
+     "type": "expense",
+     "amount": 111000,
+     "cat": "food",
+     "note": "Lunch",
+     "acc": "wallet",
+     "u": 1795867200000
+    },
+    {
+     "id": "demo174",
+     "date": "2026-11-28",
+     "type": "expense",
+     "amount": 62000,
+     "cat": "transport",
+     "note": "Fuel",
+     "acc": "wallet",
+     "u": 1795867200000
+    },
+    {
+     "id": "demo175",
+     "date": "2026-11-29",
+     "type": "expense",
+     "amount": 82000,
+     "cat": "food",
+     "note": "Dinner",
+     "acc": "wallet",
+     "u": 1795953600000
+    },
+    {
+     "id": "demo176",
+     "date": "2026-11-29",
+     "type": "expense",
+     "amount": 30000,
+     "cat": "transport",
+     "note": "Grab",
+     "acc": "wallet",
+     "u": 1795953600000
+    },
+    {
+     "id": "demo177",
+     "date": "2026-11-30",
+     "type": "expense",
+     "amount": 143000,
+     "cat": "cafe",
+     "note": "Movie night",
+     "acc": "bank",
+     "u": 1796040000000
+    },
+    {
+     "id": "demo178",
+     "date": "2026-11-30",
+     "type": "expense",
+     "amount": 556000,
+     "cat": "shopping",
+     "note": "Household items",
+     "acc": "bank",
+     "u": 1796040000000
+    },
+    {
+     "id": "demo179",
+     "date": "2026-12-01",
+     "type": "expense",
+     "amount": 53000,
+     "cat": "food",
+     "note": "Lunch",
+     "acc": "wallet",
+     "u": 1796126400000
+    },
+    {
+     "id": "demo180",
+     "date": "2026-12-02",
+     "type": "expense",
+     "amount": 37000,
+     "cat": "food",
+     "note": "Groceries",
+     "acc": "wallet",
+     "u": 1796212800000
+    },
+    {
+     "id": "demo181",
+     "date": "2026-12-03",
+     "type": "expense",
+     "amount": 106000,
+     "cat": "food",
+     "note": "Coffee and banh mi",
+     "acc": "wallet",
+     "u": 1796299200000
+    },
+    {
+     "id": "demo182",
+     "date": "2026-12-03",
+     "type": "expense",
+     "amount": 242000,
+     "cat": "shopping",
+     "note": "Running shoes",
+     "acc": "bank",
+     "u": 1796299200000
+    },
+    {
+     "id": "demo183",
+     "date": "2026-12-04",
+     "type": "expense",
+     "amount": 79000,
+     "cat": "food",
+     "note": "Lunch",
+     "acc": "wallet",
+     "u": 1796385600000
+    },
+    {
+     "id": "demo184",
+     "date": "2026-12-04",
+     "type": "expense",
+     "amount": 42000,
+     "cat": "transport",
+     "note": "Fuel",
+     "acc": "wallet",
+     "u": 1796385600000
+    },
+    {
+     "id": "demo185",
+     "date": "2026-12-04",
+     "type": "expense",
+     "amount": 95000,
+     "cat": "cafe",
+     "note": "Pickleball court",
+     "acc": "bank",
+     "u": 1796385600000
+    },
+    {
+     "id": "demo186",
+     "date": "2026-12-05",
+     "type": "expense",
+     "amount": 108000,
+     "cat": "food",
+     "note": "Lunch",
+     "acc": "wallet",
+     "u": 1796472000000
+    },
+    {
+     "id": "demo187",
+     "date": "2026-12-05",
+     "type": "expense",
+     "amount": 53000,
+     "cat": "transport",
+     "note": "Fuel",
+     "acc": "wallet",
+     "u": 1796472000000
+    },
+    {
+     "id": "demo188",
+     "date": "2026-12-06",
+     "type": "expense",
+     "amount": 110000,
+     "cat": "food",
+     "note": "Groceries",
+     "acc": "wallet",
+     "u": 1796558400000
+    },
+    {
+     "id": "demo189",
+     "date": "2026-12-06",
+     "type": "expense",
+     "amount": 42000,
+     "cat": "transport",
+     "note": "Parking",
+     "acc": "wallet",
+     "u": 1796558400000
+    },
+    {
+     "id": "demo190",
+     "date": "2026-12-06",
+     "type": "expense",
+     "amount": 450000,
+     "cat": "bills",
+     "note": "Electricity",
+     "acc": "bank",
+     "u": 1796558400000
+    },
+    {
+     "id": "demo191",
+     "date": "2026-12-06",
+     "type": "expense",
+     "amount": 250000,
+     "cat": "bills",
+     "note": "Phone and internet",
+     "acc": "bank",
+     "u": 1796558400000
+    },
+    {
+     "id": "demo192",
+     "date": "2026-12-06",
+     "type": "expense",
+     "amount": 2000000,
+     "cat": "debtpay",
+     "note": "Laptop installment",
+     "acc": "bank",
+     "u": 1796558400000
+    },
+    {
+     "id": "demo193",
+     "date": "2026-12-06",
+     "type": "expense",
+     "amount": 5000000,
+     "cat": "saving",
+     "note": "Move to savings",
+     "acc": "bank",
+     "u": 1796558400000
+    },
+    {
+     "id": "demo194",
+     "date": "2026-12-06",
+     "type": "expense",
+     "amount": 4000000,
+     "cat": "stock",
+     "note": "Monthly index fund buy",
+     "acc": "bank",
+     "u": 1796558400000
+    },
+    {
+     "id": "demo195",
+     "date": "2026-12-06",
+     "type": "expense",
+     "amount": 3000000,
+     "cat": "family",
+     "note": "Send to parents",
+     "acc": "bank",
+     "u": 1796558400000
+    },
+    {
+     "id": "demo196",
+     "date": "2026-12-07",
+     "type": "expense",
+     "amount": 117000,
+     "cat": "food",
+     "note": "Groceries",
+     "acc": "wallet",
+     "u": 1796644800000
+    },
+    {
+     "id": "demo197",
+     "date": "2026-12-08",
+     "type": "expense",
+     "amount": 50000,
+     "cat": "food",
+     "note": "Coffee and banh mi",
+     "acc": "wallet",
+     "u": 1796731200000
+    },
+    {
+     "id": "demo198",
+     "date": "2026-12-08",
+     "type": "expense",
+     "amount": 66000,
+     "cat": "transport",
+     "note": "Parking",
+     "acc": "wallet",
+     "u": 1796731200000
+    },
+    {
+     "id": "demo199",
+     "date": "2026-12-09",
+     "type": "expense",
+     "amount": 60000,
+     "cat": "food",
+     "note": "Groceries",
+     "acc": "wallet",
+     "u": 1796817600000
+    },
+    {
+     "id": "demo200",
+     "date": "2026-12-09",
+     "type": "expense",
+     "amount": 158000,
+     "cat": "cafe",
+     "note": "Pickleball court",
+     "acc": "bank",
+     "u": 1796817600000
+    },
+    {
+     "id": "demo201",
+     "date": "2026-12-09",
+     "type": "expense",
+     "amount": 864000,
+     "cat": "shopping",
+     "note": "Household items",
+     "acc": "bank",
+     "u": 1796817600000
+    }
+   ],
+   "deleted": {},
+   "recurring": [
+    {
+     "id": "r1",
+     "type": "income",
+     "amount": 30000000,
+     "cat": "salary",
+     "note": "Salary",
+     "day": 5,
+     "every": 1,
+     "startMonth": "2026-09",
+     "acc": "bank",
+     "active": true
+    },
+    {
+     "id": "r2",
+     "type": "expense",
+     "amount": 6000000,
+     "cat": "bills",
+     "note": "Rent",
+     "day": 1,
+     "every": 1,
+     "startMonth": "2026-09",
+     "acc": "bank",
+     "active": true
+    }
+   ],
+   "debts": [
+    {
+     "id": "d1",
+     "name": "Laptop installment",
+     "balance": 12000000,
+     "rate": 0,
+     "monthly": 2000000,
+     "currency": "VND"
+    }
+   ],
+   "emergencyTarget": 6,
+   "configAt": 0
+  },
+  "snapshots": [
+   {
+    "date": "2026-09-01",
+    "cash": 4631.686274509804,
+    "debt": 470.5882352941176,
+    "total": 4161.098039215686
+   },
+   {
+    "date": "2026-09-02",
+    "cash": 4643.686274509804,
+    "debt": 470.5882352941176,
+    "total": 4173.098039215686
+   },
+   {
+    "date": "2026-09-03",
+    "cash": 4656.980392156864,
+    "debt": 470.5882352941176,
+    "total": 4186.392156862746
+   },
+   {
+    "date": "2026-09-04",
+    "cash": 4670.313725490197,
+    "debt": 470.5882352941176,
+    "total": 4199.725490196079
+   },
+   {
+    "date": "2026-09-05",
+    "cash": 4663.372549019608,
+    "debt": 470.5882352941176,
+    "total": 4192.78431372549
+   },
+   {
+    "date": "2026-09-06",
+    "cash": 4672.901960784315,
+    "debt": 470.5882352941176,
+    "total": 4202.313725490197
+   },
+   {
+    "date": "2026-09-07",
+    "cash": 4673.2156862745105,
+    "debt": 470.5882352941176,
+    "total": 4202.6274509803925
+   },
+   {
+    "date": "2026-09-08",
+    "cash": 4681.411764705883,
+    "debt": 470.5882352941176,
+    "total": 4210.823529411765
+   },
+   {
+    "date": "2026-09-09",
+    "cash": 4675.254901960785,
+    "debt": 470.5882352941176,
+    "total": 4204.666666666667
+   },
+   {
+    "date": "2026-09-10",
+    "cash": 4676.705882352941,
+    "debt": 470.5882352941176,
+    "total": 4206.117647058823
+   },
+   {
+    "date": "2026-09-11",
+    "cash": 4670.352941176471,
+    "debt": 470.5882352941176,
+    "total": 4199.764705882353
+   },
+   {
+    "date": "2026-09-12",
+    "cash": 4669.254901960785,
+    "debt": 470.5882352941176,
+    "total": 4198.666666666667
+   },
+   {
+    "date": "2026-09-13",
+    "cash": 4669.725490196079,
+    "debt": 470.5882352941176,
+    "total": 4199.137254901961
+   },
+   {
+    "date": "2026-09-14",
+    "cash": 4668.901960784315,
+    "debt": 470.5882352941176,
+    "total": 4198.313725490197
+   },
+   {
+    "date": "2026-09-15",
+    "cash": 4669.843137254903,
+    "debt": 470.5882352941176,
+    "total": 4199.254901960785
+   },
+   {
+    "date": "2026-09-16",
+    "cash": 4661.8823529411775,
+    "debt": 470.5882352941176,
+    "total": 4191.2941176470595
+   },
+   {
+    "date": "2026-09-17",
+    "cash": 4662.980392156864,
+    "debt": 470.5882352941176,
+    "total": 4192.392156862746
+   },
+   {
+    "date": "2026-09-18",
+    "cash": 4664.549019607844,
+    "debt": 470.5882352941176,
+    "total": 4193.9607843137255
+   },
+   {
+    "date": "2026-09-19",
+    "cash": 4675.176470588236,
+    "debt": 470.5882352941176,
+    "total": 4204.588235294118
+   },
+   {
+    "date": "2026-09-20",
+    "cash": 4686.235294117648,
+    "debt": 470.5882352941176,
+    "total": 4215.64705882353
+   },
+   {
+    "date": "2026-09-21",
+    "cash": 4679.2156862745105,
+    "debt": 470.5882352941176,
+    "total": 4208.6274509803925
+   },
+   {
+    "date": "2026-09-22",
+    "cash": 4681.411764705883,
+    "debt": 470.5882352941176,
+    "total": 4210.823529411765
+   },
+   {
+    "date": "2026-09-23",
+    "cash": 4686.6274509803925,
+    "debt": 470.5882352941176,
+    "total": 4216.0392156862745
+   },
+   {
+    "date": "2026-09-24",
+    "cash": 4693.333333333334,
+    "debt": 470.5882352941176,
+    "total": 4222.745098039216
+   },
+   {
+    "date": "2026-09-25",
+    "cash": 4688.274509803922,
+    "debt": 470.5882352941176,
+    "total": 4217.686274509804
+   },
+   {
+    "date": "2026-09-26",
+    "cash": 4682.784313725491,
+    "debt": 470.5882352941176,
+    "total": 4212.196078431373
+   },
+   {
+    "date": "2026-09-27",
+    "cash": 4684.039215686275,
+    "debt": 470.5882352941176,
+    "total": 4213.450980392157
+   },
+   {
+    "date": "2026-09-28",
+    "cash": 4676.86274509804,
+    "debt": 470.5882352941176,
+    "total": 4206.274509803922
+   },
+   {
+    "date": "2026-09-29",
+    "cash": 4675.137254901962,
+    "debt": 470.5882352941176,
+    "total": 4204.549019607844
+   },
+   {
+    "date": "2026-09-30",
+    "cash": 4682.549019607844,
+    "debt": 470.5882352941176,
+    "total": 4211.9607843137255
+   },
+   {
+    "date": "2026-10-01",
+    "cash": 4678.705882352941,
+    "debt": 470.5882352941176,
+    "total": 4208.117647058823
+   },
+   {
+    "date": "2026-10-02",
+    "cash": 4693.254901960785,
+    "debt": 470.5882352941176,
+    "total": 4222.666666666667
+   },
+   {
+    "date": "2026-10-03",
+    "cash": 4705.843137254903,
+    "debt": 470.5882352941176,
+    "total": 4235.254901960785
+   },
+   {
+    "date": "2026-10-04",
+    "cash": 4710.745098039216,
+    "debt": 470.5882352941176,
+    "total": 4240.156862745098
+   },
+   {
+    "date": "2026-10-05",
+    "cash": 4706.235294117648,
+    "debt": 470.5882352941176,
+    "total": 4235.64705882353
+   },
+   {
+    "date": "2026-10-06",
+    "cash": 4707.921568627452,
+    "debt": 470.5882352941176,
+    "total": 4237.333333333334
+   },
+   {
+    "date": "2026-10-07",
+    "cash": 4716.196078431373,
+    "debt": 470.5882352941176,
+    "total": 4245.607843137255
+   },
+   {
+    "date": "2026-10-08",
+    "cash": 4714.6274509803925,
+    "debt": 470.5882352941176,
+    "total": 4244.0392156862745
+   },
+   {
+    "date": "2026-10-09",
+    "cash": 4716.666666666667,
+    "debt": 470.5882352941176,
+    "total": 4246.078431372549
+   },
+   {
+    "date": "2026-10-10",
+    "cash": 4715.686274509804,
+    "debt": 470.5882352941176,
+    "total": 4245.098039215686
+   },
+   {
+    "date": "2026-10-11",
+    "cash": 4716.6274509803925,
+    "debt": 470.5882352941176,
+    "total": 4246.0392156862745
+   },
+   {
+    "date": "2026-10-12",
+    "cash": 4712.980392156864,
+    "debt": 470.5882352941176,
+    "total": 4242.392156862746
+   },
+   {
+    "date": "2026-10-13",
+    "cash": 4704.901960784315,
+    "debt": 470.5882352941176,
+    "total": 4234.313725490197
+   },
+   {
+    "date": "2026-10-14",
+    "cash": 4701.843137254903,
+    "debt": 470.5882352941176,
+    "total": 4231.254901960785
+   },
+   {
+    "date": "2026-10-15",
+    "cash": 4708.274509803922,
+    "debt": 470.5882352941176,
+    "total": 4237.686274509804
+   },
+   {
+    "date": "2026-10-16",
+    "cash": 4715.450980392157,
+    "debt": 470.5882352941176,
+    "total": 4244.862745098039
+   },
+   {
+    "date": "2026-10-17",
+    "cash": 4707.960784313726,
+    "debt": 470.5882352941176,
+    "total": 4237.372549019608
+   },
+   {
+    "date": "2026-10-18",
+    "cash": 4721.843137254903,
+    "debt": 470.5882352941176,
+    "total": 4251.254901960785
+   },
+   {
+    "date": "2026-10-19",
+    "cash": 4715.64705882353,
+    "debt": 470.5882352941176,
+    "total": 4245.058823529412
+   },
+   {
+    "date": "2026-10-20",
+    "cash": 4709.960784313726,
+    "debt": 470.5882352941176,
+    "total": 4239.372549019608
+   },
+   {
+    "date": "2026-10-21",
+    "cash": 4718.784313725491,
+    "debt": 470.5882352941176,
+    "total": 4248.196078431373
+   },
+   {
+    "date": "2026-10-22",
+    "cash": 4726.6274509803925,
+    "debt": 470.5882352941176,
+    "total": 4256.0392156862745
+   },
+   {
+    "date": "2026-10-23",
+    "cash": 4734.392156862746,
+    "debt": 470.5882352941176,
+    "total": 4263.803921568628
+   },
+   {
+    "date": "2026-10-24",
+    "cash": 4739.764705882354,
+    "debt": 470.5882352941176,
+    "total": 4269.176470588236
+   },
+   {
+    "date": "2026-10-25",
+    "cash": 4753.64705882353,
+    "debt": 470.5882352941176,
+    "total": 4283.058823529412
+   },
+   {
+    "date": "2026-10-26",
+    "cash": 4746.784313725491,
+    "debt": 470.5882352941176,
+    "total": 4276.196078431373
+   },
+   {
+    "date": "2026-10-27",
+    "cash": 4744.274509803922,
+    "debt": 470.5882352941176,
+    "total": 4273.686274509804
+   },
+   {
+    "date": "2026-10-28",
+    "cash": 4739.921568627452,
+    "debt": 470.5882352941176,
+    "total": 4269.333333333334
+   },
+   {
+    "date": "2026-10-29",
+    "cash": 4740.313725490197,
+    "debt": 470.5882352941176,
+    "total": 4269.725490196079
+   },
+   {
+    "date": "2026-10-30",
+    "cash": 4739.764705882354,
+    "debt": 470.5882352941176,
+    "total": 4269.176470588236
+   },
+   {
+    "date": "2026-10-31",
+    "cash": 4736.274509803922,
+    "debt": 470.5882352941176,
+    "total": 4265.686274509804
+   },
+   {
+    "date": "2026-11-01",
+    "cash": 4728.784313725491,
+    "debt": 470.5882352941176,
+    "total": 4258.196078431373
+   },
+   {
+    "date": "2026-11-02",
+    "cash": 4724.156862745099,
+    "debt": 470.5882352941176,
+    "total": 4253.568627450981
+   },
+   {
+    "date": "2026-11-03",
+    "cash": 4727.921568627452,
+    "debt": 470.5882352941176,
+    "total": 4257.333333333334
+   },
+   {
+    "date": "2026-11-04",
+    "cash": 4742.509803921569,
+    "debt": 470.5882352941176,
+    "total": 4271.921568627451
+   },
+   {
+    "date": "2026-11-05",
+    "cash": 4737.8823529411775,
+    "debt": 470.5882352941176,
+    "total": 4267.2941176470595
+   },
+   {
+    "date": "2026-11-06",
+    "cash": 4741.764705882354,
+    "debt": 470.5882352941176,
+    "total": 4271.176470588236
+   },
+   {
+    "date": "2026-11-07",
+    "cash": 4748.313725490197,
+    "debt": 470.5882352941176,
+    "total": 4277.725490196079
+   },
+   {
+    "date": "2026-11-08",
+    "cash": 4743.058823529413,
+    "debt": 470.5882352941176,
+    "total": 4272.470588235295
+   },
+   {
+    "date": "2026-11-09",
+    "cash": 4756.43137254902,
+    "debt": 470.5882352941176,
+    "total": 4285.843137254902
+   },
+   {
+    "date": "2026-11-10",
+    "cash": 4764.07843137255,
+    "debt": 470.5882352941176,
+    "total": 4293.490196078432
+   },
+   {
+    "date": "2026-11-11",
+    "cash": 4772.86274509804,
+    "debt": 470.5882352941176,
+    "total": 4302.274509803922
+   },
+   {
+    "date": "2026-11-12",
+    "cash": 4786.705882352941,
+    "debt": 470.5882352941176,
+    "total": 4316.117647058823
+   },
+   {
+    "date": "2026-11-13",
+    "cash": 4794.745098039216,
+    "debt": 470.5882352941176,
+    "total": 4324.156862745098
+   },
+   {
+    "date": "2026-11-14",
+    "cash": 4789.960784313726,
+    "debt": 470.5882352941176,
+    "total": 4319.372549019608
+   },
+   {
+    "date": "2026-11-15",
+    "cash": 4790.784313725491,
+    "debt": 470.5882352941176,
+    "total": 4320.196078431373
+   },
+   {
+    "date": "2026-11-16",
+    "cash": 4793.058823529413,
+    "debt": 470.5882352941176,
+    "total": 4322.470588235295
+   },
+   {
+    "date": "2026-11-17",
+    "cash": 4791.2941176470595,
+    "debt": 470.5882352941176,
+    "total": 4320.705882352941
+   },
+   {
+    "date": "2026-11-18",
+    "cash": 4786.549019607844,
+    "debt": 470.5882352941176,
+    "total": 4315.9607843137255
+   },
+   {
+    "date": "2026-11-19",
+    "cash": 4787.843137254903,
+    "debt": 470.5882352941176,
+    "total": 4317.254901960785
+   },
+   {
+    "date": "2026-11-20",
+    "cash": 4798.235294117648,
+    "debt": 470.5882352941176,
+    "total": 4327.64705882353
+   },
+   {
+    "date": "2026-11-21",
+    "cash": 4805.098039215687,
+    "debt": 470.5882352941176,
+    "total": 4334.509803921569
+   },
+   {
+    "date": "2026-11-22",
+    "cash": 4812.823529411766,
+    "debt": 470.5882352941176,
+    "total": 4342.235294117648
+   },
+   {
+    "date": "2026-11-23",
+    "cash": 4823.725490196079,
+    "debt": 470.5882352941176,
+    "total": 4353.137254901961
+   },
+   {
+    "date": "2026-11-24",
+    "cash": 4835.529411764706,
+    "debt": 470.5882352941176,
+    "total": 4364.941176470588
+   },
+   {
+    "date": "2026-11-25",
+    "cash": 4839.960784313726,
+    "debt": 470.5882352941176,
+    "total": 4369.372549019608
+   },
+   {
+    "date": "2026-11-26",
+    "cash": 4831.8039215686285,
+    "debt": 470.5882352941176,
+    "total": 4361.2156862745105
+   },
+   {
+    "date": "2026-11-27",
+    "cash": 4831.64705882353,
+    "debt": 470.5882352941176,
+    "total": 4361.058823529412
+   },
+   {
+    "date": "2026-11-28",
+    "cash": 4846.000000000001,
+    "debt": 470.5882352941176,
+    "total": 4375.411764705883
+   },
+   {
+    "date": "2026-11-29",
+    "cash": 4853.450980392157,
+    "debt": 470.5882352941176,
+    "total": 4382.862745098039
+   },
+   {
+    "date": "2026-11-30",
+    "cash": 4862.549019607844,
+    "debt": 470.5882352941176,
+    "total": 4391.9607843137255
+   },
+   {
+    "date": "2026-12-01",
+    "cash": 4873.8823529411775,
+    "debt": 470.5882352941176,
+    "total": 4403.2941176470595
+   },
+   {
+    "date": "2026-12-02",
+    "cash": 4875.098039215687,
+    "debt": 470.5882352941176,
+    "total": 4404.509803921569
+   },
+   {
+    "date": "2026-12-03",
+    "cash": 4884.941176470589,
+    "debt": 470.5882352941176,
+    "total": 4414.352941176471
+   },
+   {
+    "date": "2026-12-04",
+    "cash": 4885.2156862745105,
+    "debt": 470.5882352941176,
+    "total": 4414.6274509803925
+   },
+   {
+    "date": "2026-12-05",
+    "cash": 4889.607843137255,
+    "debt": 470.5882352941176,
+    "total": 4419.019607843137
+   },
+   {
+    "date": "2026-12-06",
+    "cash": 4881.725490196079,
+    "debt": 470.5882352941176,
+    "total": 4411.137254901961
+   },
+   {
+    "date": "2026-12-07",
+    "cash": 4886.666666666667,
+    "debt": 470.5882352941176,
+    "total": 4416.078431372549
+   },
+   {
+    "date": "2026-12-08",
+    "cash": 4878.470588235295,
+    "debt": 470.5882352941176,
+    "total": 4407.882352941177
+   },
+   {
+    "date": "2026-12-09",
+    "cash": 4882.352941176471,
+    "debt": 470.5882352941176,
+    "total": 4411.764705882353
+   }
+  ]
+ }
+}
