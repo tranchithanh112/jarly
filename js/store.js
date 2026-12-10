@@ -1,5 +1,6 @@
 import { idbGet, idbSet } from './idb.js';
 import { defaultBudget, localToday } from './budget.js';
+import { defaultCurrency } from './currency.js';
 
 // `state` là dữ liệu được đồng bộ (Dropbox / Google Drive / export JSON).
 // `local` là cấu hình riêng của thiết bị (token OAuth) — KHÔNG bao giờ sync.
@@ -10,12 +11,13 @@ export function defaultState() {
     updatedAt: 0,
     editedAt: 0,
     settings: {
+      currency: defaultCurrency(typeof navigator !== 'undefined' ? navigator.language : ''), // tiền tệ chính (thu chi, nợ)
       displayCurrency: 'USD',
-      fxManual: null, // tỷ giá USD/VND tự nhập
+      fxManual: null, // số tiền chính / 1 USD tự nhập
       goal: null, // mục tiêu tài sản ròng { amount, currency }
     },
     cash: [], // { id, name, amount, currency }
-    budget: defaultBudget(), // thu chi cá nhân (VND)
+    budget: defaultBudget(), // thu chi cá nhân (theo settings.currency)
     snapshots: [], // { date, cash, debt, total }
   };
 }
@@ -41,7 +43,14 @@ export async function loadState() {
   } catch {
     try { saved = JSON.parse(localStorage.getItem('fin.state') || 'null'); } catch { /* ignore */ }
   }
-  replaceInPlace(deepMerge(defaultState(), saved || {}));
+  replaceInPlace(deepMerge(defaultState(), legacyCurrency(saved || {})));
+}
+
+/** Data saved before the currency setting existed was always in VND. */
+function legacyCurrency(saved) {
+  const hasData = saved.budget?.txs?.length || saved.cash?.length;
+  if (hasData && !saved.settings?.currency) saved.settings = { ...saved.settings, currency: 'VND' };
+  return saved;
 }
 
 // Dữ liệu cũ (crypto, chứng khoán, tỷ giá tự động) từ các bản trước — app không còn dùng.
@@ -112,7 +121,7 @@ export function commit({ edit = false } = {}) {
 
 /** Ghi đè toàn bộ state (dùng khi import / tải từ cloud). */
 export function replaceState(obj) {
-  replaceInPlace(deepMerge(defaultState(), obj));
+  replaceInPlace(deepMerge(defaultState(), legacyCurrency(obj)));
   persist();
 }
 

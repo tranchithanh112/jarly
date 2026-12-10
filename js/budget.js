@@ -1,5 +1,5 @@
 // Quản lý thu chi cá nhân theo phương pháp "hũ" (JARS rút gọn còn 4 hũ).
-// Mọi số tiền lưu bằng VND.
+// Mọi số tiền lưu bằng tiền tệ chính (settings.currency, xem currency.js).
 
 export const DEFAULT_JARS = [
   { id: 'nec', name: 'Thiết yếu', pct: 30, color: '#4f7cff' },
@@ -49,8 +49,11 @@ export function defaultBudget() {
 
 /** "50k" → 50000, "1.5tr" / "1,5tr" / "2m" → triệu, "150.000" → 150000. */
 export function parseAmount(input) {
-  let s = String(input ?? '').trim().toLowerCase().replace(/\s+/g, '').replace(/đ|vnd|₫/g, '');
+  let s = String(input ?? '').trim().toLowerCase().replace(/\s+/g, '').replace(/đ|vnd|₫|[$€£¥₹]/g, '');
   if (!s) return NaN;
+  // Both separators present: the last one is the decimal point ("1,234.56" / "1.234,56").
+  const both = s.match(/^(\d{1,3}(?:([.,])\d{3})+)([.,])(\d+)$/);
+  if (both && both[2] !== both[3]) return Number(both[1].split(both[2]).join('') + '.' + both[4]);
   const m = s.match(/^([\d.,]+)(k|n|nghìn|ngàn|tr|triệu|m|tỷ|ty|b)?$/);
   if (!m) return NaN;
   const [, num, unit] = m;
@@ -246,12 +249,12 @@ export function parseQuickEntry(text, b) {
 }
 
 /** Mức thường của 1 danh mục (trung vị 90 ngày, cần ≥ 5 khoản). Khoản mới > 3× mức này → hỏi lại cho chắc. */
-export function unusualAmount(b, cat, amount, today = localToday()) {
+export function unusualAmount(b, cat, amount, today = localToday(), minDiff = 100000) {
   const from = addDays(today, -90);
   const list = b.txs.filter((t) => t.cat === cat && t.type === 'expense' && t.date >= from).map((t) => Number(t.amount)).sort((x, y) => x - y);
   if (list.length < 5) return null;
   const typical = list[Math.floor(list.length / 2)];
-  return amount > typical * 3 && amount - typical >= 100000 ? { typical, times: amount / typical } : null;
+  return amount > typical * 3 && amount - typical >= minDiff ? { typical, times: amount / typical } : null;
 }
 
 /** Tìm giao dịch ở mọi tháng theo ghi chú, tên danh mục hoặc tên tài khoản (không phân biệt dấu). */
@@ -317,8 +320,9 @@ export function recentAverage(b, months = 3, today = localToday()) {
   return { months: withData.length, income, spend, saved: avg('saved'), savingsRate: income > 0 ? (income - spend) / income : null };
 }
 
-export const debtTotalVnd = (b, usdVnd) => b.debts.reduce((a, d) => a + (Number(d.balance) || 0) * (d.currency === 'USD' ? usdVnd : 1), 0);
-export const debtMonthlyVnd = (b, usdVnd) => b.debts.reduce((a, d) => a + (Number(d.monthly) || 0) * (d.currency === 'USD' ? usdVnd : 1), 0);
+// Tổng nợ theo tiền tệ chính; rate = số tiền chính / 1 USD
+export const debtTotal = (b, rate) => b.debts.reduce((a, d) => a + (Number(d.balance) || 0) * (d.currency === 'USD' ? rate : 1), 0);
+export const debtMonthly = (b, rate) => b.debts.reduce((a, d) => a + (Number(d.monthly) || 0) * (d.currency === 'USD' ? rate : 1), 0);
 
 /**
  * Điểm sức khỏe tài chính 0–100. Mỗi tiêu chí thiếu dữ liệu sẽ bị bỏ qua và điểm được quy đổi theo phần còn lại.
@@ -389,7 +393,7 @@ export function afterAnchor(t, c) {
   return t.date > c.anchorDate || (t.date === c.anchorDate && (t.at ?? t.u ?? 0) > (c.anchorAt || 0));
 }
 
-/** { balance, delta, count } — balance theo đơn vị tiền của tài khoản (giao dịch thu chi luôn là VND). */
+/** { balance, delta, count } — balance theo đơn vị tiền của tài khoản (giao dịch thu chi theo tiền tệ chính). */
 export function accountBalance(c, txs, usdVnd = 25500) {
   let delta = 0;
   let count = 0;

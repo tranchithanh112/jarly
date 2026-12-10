@@ -1,7 +1,7 @@
 import { state, commit } from '../store.js';
 import { openSheet } from '../sheet.js';
 import { parseAmount, generateRecurring, catMap, monthKey, localToday, shiftMonth } from '../budget.js';
-import { esc, uid, toast, fmtVnd } from '../util.js';
+import { esc, uid, toast, fmtHome } from '../util.js';
 import { tr } from '../i18n.js';
 import { amountField, amountText, bindAmount, typeSwitch, bindTypeAndCats, accountField, lastAccount } from './budget-entry.js';
 
@@ -71,7 +71,7 @@ function recRow(r, cats) {
     <span class="bd-ic">${esc(c?.icon || '•')}</span>
     <span class="set-main"><b>${esc(c?.name || r.cat)}${r.note ? ` · ${esc(r.note)}` : ''}</b>
       <small>Ngày ${Number(r.day) || 1} · ${EVERY[r.every || 1] || `${r.every} tháng/lần`}${acc ? ` · ${esc(acc)}` : ''}</small></span>
-    <span class="bd-amt ${r.type === 'income' ? 'pos' : ''}">${r.type === 'income' ? '+' : '−'}${fmtVnd(Number(r.amount))}</span>
+    <span class="bd-amt ${r.type === 'income' ? 'pos' : ''}">${r.type === 'income' ? '+' : '−'}${fmtHome(Number(r.amount))}</span>
   </button>`;
 }
 

@@ -15,7 +15,7 @@ Jarly is a static web app (HTML, CSS and JavaScript modules, no build step). You
 - **Net worth.** Total assets minus debts, with a history chart.
 - **Health score from 0 to 100.** It combines your savings rate, emergency fund, debt-to-income ratio and whether you stayed inside this month's spending jars, and it suggests what to fix first.
 - **Sync.** One JSON file in your own Dropbox or Google Drive. Entries are merged per transaction, so logging on your phone and laptop at the same time loses nothing. You can also export and import the file by hand.
-- **Display.** English or Vietnamese, USD or VND, light and dark mode, several color themes, and a button that hides all amounts.
+- **Display.** English or Vietnamese, a home currency for your budget (USD, EUR, GBP, CAD, AUD, SGD, JPY, INR or VND) with a USD view next to it, light and dark mode, several color themes, and a button that hides all amounts.
 
 ## Your data
 

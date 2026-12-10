@@ -10,13 +10,13 @@ export function esc(s) {
   return String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 
-// ---- Tiền tệ hiển thị ----
-const money = { cur: 'USD', rate: 25500 };
-export function setDisplayCurrency(cur, usdVnd) {
-  money.cur = cur;
-  money.rate = usdVnd;
+// ---- Tiền tệ: home = tiền thu chi, display = tiền hiển thị (home hoặc USD), rate = home / 1 USD ----
+const money = { cur: 'USD', home: 'USD', rate: 1 };
+export function setCurrencies({ display, home, rate }) {
+  Object.assign(money, { cur: display, home, rate });
 }
 export const displayCurrency = () => money.cur;
+export const homeCurrency = () => money.home;
 
 // ---- Chế độ riêng tư: ẩn số tiền / số lượng (lưu trên từng thiết bị) ----
 let privacy = (() => {
@@ -38,21 +38,29 @@ function vndText(abs, compact) {
   return abs.toLocaleString(loc, { maximumFractionDigits: 0 }) + ' ₫';
 }
 
-/** Số tiền VND cố định — thu chi luôn tính bằng VND, không đổi theo tiền tệ hiển thị. */
-export function fmtVnd(v, { sign = false, compact = false } = {}) {
+/** Phần chữ của số tiền theo mã tiền tệ (không dấu). VND giữ kiểu viết riêng (tr / tỷ). */
+function currencyText(abs, cur, compact) {
+  if (cur === 'VND') return vndText(abs, compact);
+  const o = { style: 'currency', currency: cur };
+  if (compact && abs >= 1e4) Object.assign(o, { notation: 'compact', maximumFractionDigits: 1 });
+  return new Intl.NumberFormat(locale(), o).format(abs);
+}
+
+/** Số tiền thu chi, theo tiền tệ chính — không đổi theo tiền tệ hiển thị. */
+export function fmtHome(v, { sign = false, compact = false } = {}) {
   if (v == null || !Number.isFinite(v)) return '—';
   if (privacy) return MASK;
-  return (v < 0 ? '−' : sign && v > 0 ? '+' : '') + vndText(Math.abs(v), compact);
+  return (v < 0 ? '−' : sign && v > 0 ? '+' : '') + currencyText(Math.abs(v), money.home, compact);
 }
 
 export function fmtMoney(usd, { sign = false, compact = false } = {}) {
   if (usd == null || !Number.isFinite(usd)) return '—';
   if (privacy) return MASK;
-  const v = money.cur === 'VND' ? usd * money.rate : usd;
+  const v = money.cur === 'USD' ? usd : usd * money.rate;
   const abs = Math.abs(v);
   let s;
-  if (money.cur === 'VND') {
-    s = vndText(abs, compact);
+  if (money.cur !== 'USD') {
+    s = currencyText(abs, money.cur, compact);
   } else {
     const d = abs !== 0 && abs < 1 ? 4 : 2;
     if (compact && abs >= 1e6) s = '$' + (abs / 1e6).toLocaleString('en-US', { maximumFractionDigits: 2 }) + 'M';
@@ -67,8 +75,8 @@ export function fmtMoney(usd, { sign = false, compact = false } = {}) {
 export function fmtNative(v, cur) {
   if (v == null || !Number.isFinite(v)) return '—';
   if (privacy) return MASK;
-  if (cur === 'VND') return Math.round(v).toLocaleString(locale()) + ' ₫';
-  return v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 4 }) + (cur && cur !== 'USD' ? ' ' + cur : ' $');
+  if (cur && cur !== 'USD') return (v < 0 ? '−' : '') + currencyText(Math.abs(v), cur, false);
+  return v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 4 }) + ' $';
 }
 
 export function fmtPct(n, { sign = true } = {}) {

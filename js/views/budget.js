@@ -2,13 +2,15 @@ import { state } from '../store.js';
 import {
   monthSummary, shiftMonth, monthKey, localToday, catMap, spendingBudget, dayLabel, SPEND_JARS, spendForecast, upcomingBills, searchTxs,
 } from '../budget.js';
-import { esc, fmtVnd } from '../util.js';
+import { esc, fmtHome } from '../util.js';
 import { locale } from '../i18n.js';
 import { openEntry } from './budget-entry.js';
 import { renderReport } from './budget-report.js';
 import { renderBudgetSettings } from './budget-settings.js';
+import { homeCurrency } from '../calc.js';
+import { currencyInfo } from '../currency.js';
 
-// Tab Thu chi: tháng đang xem + 3 màn (Giao dịch · Báo cáo · Thiết lập). Thu chi luôn tính bằng VND.
+// Tab Thu chi: tháng đang xem + 3 màn (Giao dịch · Báo cáo · Thiết lập). Thu chi tính bằng tiền tệ chính.
 
 const ui = { month: null, view: 'tx', showJars: false, q: '' };
 const VIEWS = [['tx', 'Giao dịch'], ['report', 'Báo cáo'], ['setup', 'Thiết lập']];
@@ -89,7 +91,7 @@ function renderSearch(body, b, q, today) {
   const hits = searchTxs(b, q, accName);
   const total = hits.reduce((a, t) => a + (t.type === 'income' ? 1 : -1) * Number(t.amount), 0);
   body.innerHTML = hits.length
-    ? `<p class="bd-search-sum">${hits.length} khoản · ${total >= 0 ? '+' : '−'}${fmtVnd(Math.abs(total))}</p>${dayGroups(hits, b, today, true)}`
+    ? `<p class="bd-search-sum">${hits.length} khoản · ${total >= 0 ? '+' : '−'}${fmtHome(Math.abs(total))}</p>${dayGroups(hits, b, today, true)}`
     : `<div class="card bd-empty"><p>Không tìm thấy khoản nào khớp “${esc(q.trim())}”</p></div>`;
 }
 
@@ -115,9 +117,9 @@ function renderTx(body, b, ym, today) {
   body.innerHTML = `
     ${budgetCard(S, sb, spendForecast(sb, ym, today), ym === monthKey(today) ? upcomingBills(b, today) : [])}
     <div class="bd-sum">
-      <span><small>Thu vào</small><b class="pos">${fmtVnd(S.income, { compact: true })}</b></span>
-      <span><small>Tiêu</small><b>${fmtVnd(S.spend, { compact: true })}</b></span>
-      <span><small>Để dành</small><b>${fmtVnd(S.saved, { compact: true })}</b></span>
+      <span><small>Thu vào</small><b class="pos">${fmtHome(S.income, { compact: true })}</b></span>
+      <span><small>Tiêu</small><b>${fmtHome(S.spend, { compact: true })}</b></span>
+      <span><small>Để dành</small><b>${fmtHome(S.saved, { compact: true })}</b></span>
     </div>
     ${S.txs.length ? dayGroups(S.txs, b, today) : `
       <div class="card bd-empty">
@@ -139,17 +141,17 @@ function budgetCard(S, sb, fc, bills) {
   const level = over ? 'over' : pct >= 85 ? 'warn' : '';
   return `<div class="card bd-budget ${level}">
     <p class="bd-budget-label">${over ? 'Đã tiêu quá' : sb.daysLeft ? 'Còn tiêu được tháng này' : 'Còn lại'}</p>
-    <p class="bd-budget-num">${fmtVnd(Math.abs(sb.left))}</p>
+    <p class="bd-budget-num">${fmtHome(Math.abs(sb.left))}</p>
     <div class="bar" role="img" aria-label="Đã tiêu ${Math.round(pct)}% ngân sách"><i style="width:${pct.toFixed(1)}%"></i></div>
     <div class="bd-budget-foot">
-      <span>Đã tiêu ${fmtVnd(sb.spent, { compact: true })} / ${fmtVnd(sb.budget, { compact: true })}</span>
-      ${sb.perDay ? `<span>≈ ${fmtVnd(Math.round(sb.perDay / 1000) * 1000, { compact: true })} mỗi ngày</span>` : ''}
+      <span>Đã tiêu ${fmtHome(sb.spent, { compact: true })} / ${fmtHome(sb.budget, { compact: true })}</span>
+      ${sb.perDay ? `<span>≈ ${fmtHome(Math.round(sb.perDay / currencyInfo(homeCurrency()).step) * currencyInfo(homeCurrency()).step, { compact: true })} mỗi ngày</span>` : ''}
     </div>
     ${fc && !over ? `<p class="bd-forecast ${fc.over > 0 ? 'warn' : ''}">${fc.over > 0
-      ? `Theo tốc độ này: vượt ${fmtVnd(fc.over, { compact: true })} cuối tháng`
-      : `Theo tốc độ này: cuối tháng còn dư ${fmtVnd(-fc.over, { compact: true })}`}</p>` : ''}
+      ? `Theo tốc độ này: vượt ${fmtHome(fc.over, { compact: true })} cuối tháng`
+      : `Theo tốc độ này: cuối tháng còn dư ${fmtHome(-fc.over, { compact: true })}`}</p>` : ''}
     ${bills.length ? `<p class="bd-bills"><span>Sắp đến hạn:</span> ${bills.map((r) =>
-      `${esc(r.note || catMap(state.budget)[r.cat]?.name || '')} ${fmtVnd(Number(r.amount), { compact: true })} · ngày ${Number(r.date.slice(8))}`).join(', ')}</p>` : ''}
+      `${esc(r.note || catMap(state.budget)[r.cat]?.name || '')} ${fmtHome(Number(r.amount), { compact: true })} · ngày ${Number(r.date.slice(8))}`).join(', ')}</p>` : ''}
     <button type="button" class="link bd-jars-btn" data-jars aria-expanded="${ui.showJars}">${ui.showJars ? 'Ẩn 4 hũ' : 'Xem 4 hũ'}</button>
     ${ui.showJars ? jarsList(S) : ''}
   </div>`;
@@ -159,8 +161,8 @@ function jarsList(S) {
   return `<ul class="bd-jars">${S.jars.map((j) => {
     const spend = SPEND_JARS.has(j.id);
     const over = spend && j.left < 0;
-    const note = !spend ? `đã để ${fmtVnd(j.used, { compact: true })} / mục tiêu ${fmtVnd(j.alloc, { compact: true })}`
-      : over ? `vượt ${fmtVnd(-j.left, { compact: true })}` : `còn ${fmtVnd(j.left, { compact: true })}`;
+    const note = !spend ? `đã để ${fmtHome(j.used, { compact: true })} / mục tiêu ${fmtHome(j.alloc, { compact: true })}`
+      : over ? `vượt ${fmtHome(-j.left, { compact: true })}` : `còn ${fmtHome(j.left, { compact: true })}`;
     const pct = j.alloc > 0 ? Math.min(100, (j.used / j.alloc) * 100) : 0;
     return `<li>
       <span class="bd-jar-name">${esc(j.name)}</span>
@@ -188,6 +190,6 @@ function txRow(t, cats) {
   return `<button type="button" class="bd-tx" data-tx="${esc(t.id)}">
     <span class="bd-ic">${esc(c?.icon || '•')}</span>
     <span class="bd-tx-main"><b>${esc(c?.name || t.cat)}</b>${sub.length ? `<small>${sub.join(' · ')}</small>` : ''}</span>
-    <span class="bd-amt ${t.type === 'income' ? 'pos' : ''}">${t.type === 'income' ? '+' : '−'}${fmtVnd(Number(t.amount))}</span>
+    <span class="bd-amt ${t.type === 'income' ? 'pos' : ''}">${t.type === 'income' ? '+' : '−'}${fmtHome(Number(t.amount))}</span>
   </button>`;
 }

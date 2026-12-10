@@ -3,8 +3,10 @@ import { openSheet } from '../sheet.js';
 import {
   parseAmount, formatAmountInput, applyAmountKey, localToday, dayLabel, restoreTx, catMap, quickPicks, parseQuickEntry, unusualAmount,
 } from '../budget.js';
-import { esc, uid, toast, fmtVnd } from '../util.js';
+import { esc, uid, toast, fmtHome } from '../util.js';
 import { tr, translateDom, locale, getLang } from '../i18n.js';
+import { homeCurrency, fxRate } from '../calc.js';
+import { currencyInfo, currencySymbol } from '../currency.js';
 
 // Bảng ghi / sửa 1 khoản thu chi + các phần dùng chung với bảng "khoản tự động" (Thiết lập).
 
@@ -13,23 +15,25 @@ const KIND = { expense: 'chi', income: 'thu' };
 /** Dấu nhóm nghìn trong ô số tiền theo ngôn ngữ: 45.000 (tiếng Việt) / 45,000 (tiếng Anh). */
 const amountSep = () => (getLang() === 'en' ? ',' : '.');
 /** Số tiền có sẵn (khi sửa) → chữ hiện trong ô số tiền. */
-export const amountText = (n) => formatAmountInput(String(n), amountSep());
+export const amountText = (n) => (Number.isInteger(Number(n))
+  ? formatAmountInput(String(n), amountSep())
+  : String(n).replace('.', amountSep() === '.' ? ',' : '.'));
 
-/** Tài khoản VND có thể gắn với thu chi (tự cộng / trừ số dư). */
-const vndAccounts = () => state.cash.filter((c) => c.currency === 'VND');
+/** Tài khoản theo tiền tệ chính có thể gắn với thu chi (tự cộng / trừ số dư). */
+const homeAccounts = () => state.cash.filter((c) => c.currency === homeCurrency());
 
 /** Tài khoản dùng lần trước trên máy này. */
 export function lastAccount() {
-  const list = vndAccounts();
+  const list = homeAccounts();
   let id;
   try { id = localStorage.getItem('fin.acc'); } catch { /* bỏ qua */ }
   if (id === 'none') return 'none';
   return list.some((c) => c.id === id) ? id : list[0]?.id || 'none';
 }
 
-/** Ô chọn tài khoản — chỉ hiện khi đã có tài khoản VND (mục Tiền mặt ở Tổng quan). */
+/** Ô chọn tài khoản — chỉ hiện khi đã có tài khoản theo tiền tệ chính (mục Tiền mặt ở Tổng quan). */
 export function accountField(sel) {
-  const list = vndAccounts();
+  const list = homeAccounts();
   if (!list.length) return '';
   if (!list.some((c) => c.id === sel)) sel = 'none'; // tài khoản đã bị xóa → không tự gắn sang tài khoản khác
   return `<label class="field"><span>Tài khoản</span><select name="acc">
@@ -37,17 +41,17 @@ export function accountField(sel) {
     <option value="none" ${sel === 'none' ? 'selected' : ''}>Không trừ vào tài khoản</option></select></label>`;
 }
 
-/** Ô số tiền chữ to + nút nhanh 000 / nghìn / triệu. */
-export function amountField(value = '', autofocus = false) {
+/** Ô số tiền chữ to; tiền có kiểu gõ tắt (VND) thêm nút nhanh 000 / nghìn / triệu. */
+export function amountField(value = '', autofocus = false, currency = homeCurrency()) {
   return `<div class="amt">
     <div class="amt-row"><input name="amount" class="amt-input" inputmode="decimal" autocomplete="off" placeholder="0"
-      aria-label="Số tiền" value="${esc(value)}" ${autofocus ? 'autofocus' : ''}><span class="amt-cur">₫</span></div>
+      aria-label="Số tiền" value="${esc(value)}" ${autofocus ? 'autofocus' : ''}><span class="amt-cur">${esc(currencySymbol(currency))}</span></div>
     <div class="amt-preview small muted" aria-live="polite"></div>
-    <div class="amt-keys">
+    ${currencyInfo(currency).shortcuts ? `<div class="amt-keys">
       <button type="button" data-key="000">000</button>
       <button type="button" data-key="k">nghìn</button>
       <button type="button" data-key="tr">triệu</button>
-    </div>
+    </div>` : ''}
   </div>`;
 }
 
@@ -67,7 +71,7 @@ export function bindAmount(root) {
     }
     const v = parseAmount(input.value);
     // "= 45.000 ₫" chỉ cần khi gõ kiểu tắt (45k, 1,5tr) — gõ số thường thì ô đã tự nhóm nghìn
-    preview.textContent = /\D/.test(input.value.split(sep).join('')) && v > 0 ? `= ${v.toLocaleString(locale())} ₫` : '';
+    preview.textContent = /[^\d.,]/.test(input.value.split(sep).join('')) && v > 0 ? `= ${fmtHome(v)}` : '';
     input.classList.remove('invalid');
   };
   input.addEventListener('input', update);
@@ -144,7 +148,7 @@ export function openEntry({ tx = null, type = 'expense', date = null, onDone = (
         placeholder="Gõ nhanh: cà phê 35k, lương 25tr…" aria-label="Gõ nhanh số tiền và danh mục">`}
       ${typeSwitch()}
       ${picks.length ? `<div class="quick-picks" aria-label="Hay ghi">${picks.map((p) => `
-        <button type="button" class="chip" data-pick="${esc(p.cat)}|${p.amount}">${esc(cats[p.cat]?.icon || '•')} ${esc(cats[p.cat]?.name || p.cat)} · ${fmtVnd(p.amount, { compact: true })}</button>`).join('')}
+        <button type="button" class="chip" data-pick="${esc(p.cat)}|${p.amount}">${esc(cats[p.cat]?.icon || '•')} ${esc(cats[p.cat]?.name || p.cat)} · ${fmtHome(p.amount, { compact: true })}</button>`).join('')}
       </div>` : ''}
       ${amountField(tx ? amountText(tx.amount) : '', !editing)}
       <div class="entry-cats"></div>
@@ -213,13 +217,13 @@ export function openEntry({ tx = null, type = 'expense', date = null, onDone = (
         const d = f.get('date');
         if (!d) return toast('Chọn ngày', 'error');
         // Khoản cao bất thường so với mức thường của danh mục (hay gặp: gõ thừa số 0) → hỏi lại 1 lần
-        const odd = ui.type === 'expense' && (!editing || Number(tx.amount) !== value) && unusualAmount(state.budget, ui.cat, value);
+        const odd = ui.type === 'expense' && (!editing || Number(tx.amount) !== value) && unusualAmount(state.budget, ui.cat, value, undefined, 4 * fxRate());
         const oddKey = `${ui.cat}|${value}`;
         if (odd && form.dataset.confirmed !== oddKey) {
           form.dataset.confirmed = oddKey;
           amount.classList.add('invalid');
           amount.focus();
-          return toast(`${fmtVnd(value)} cao gấp ${Math.round(odd.times)} lần mức thường (~${fmtVnd(odd.typical)}). Đúng thì bấm Lưu lần nữa.`, 'error', 8000);
+          return toast(`${fmtHome(value)} cao gấp ${Math.round(odd.times)} lần mức thường (~${fmtHome(odd.typical)}). Đúng thì bấm Lưu lần nữa.`, 'error', 8000);
         }
         const acc = f.get('acc') || 'none';
         // nhớ tài khoản cho lần ghi sau — chỉ khi ghi mới, sửa khoản cũ không đổi mặc định
@@ -243,7 +247,7 @@ export function openEntry({ tx = null, type = 'expense', date = null, onDone = (
         onDone({ date: d });
         const name = catMap(b)[ui.cat]?.name || '';
         if (editing) return toast(`Đã cập nhật khoản ${KIND[ui.type]}`, 'ok');
-        toast(`Đã lưu khoản ${KIND[ui.type]} ${fmtVnd(value)} · ${name}`, 'ok', {
+        toast(`Đã lưu khoản ${KIND[ui.type]} ${fmtHome(value)} · ${name}`, 'ok', {
           action: {
             label: 'Hoàn tác',
             run: () => {
@@ -266,7 +270,7 @@ export function openEntry({ tx = null, type = 'expense', date = null, onDone = (
         commit({ edit: true });
         close();
         onDone({ date: cur.date });
-        toast(`Đã xóa khoản ${KIND[cur.type]} ${fmtVnd(cur.amount)}`, 'ok', {
+        toast(`Đã xóa khoản ${KIND[cur.type]} ${fmtHome(cur.amount)}`, 'ok', {
           action: {
             label: 'Hoàn tác',
             run: () => {

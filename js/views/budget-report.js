@@ -1,6 +1,6 @@
 import { monthSummary, shiftMonth, catMap, SPEND_JARS } from '../budget.js';
 import { bars, PALETTE } from '../charts.js';
-import { esc, fmtVnd } from '../util.js';
+import { esc, fmtHome } from '../util.js';
 
 // Màn "Báo cáo" của tab Thu chi: tiêu vào đâu, để dành bao nhiêu, 6 tháng gần nhất. Luôn VND.
 
@@ -37,13 +37,13 @@ export function renderReport(body, b, ym) {
     { label: 'Thu vào', data: trend.map((m) => m.income), color: PALETTE[2] },
     { label: 'Tiêu', data: trend.map((m) => m.spend), color: PALETTE[3] },
     { label: 'Để dành', data: trend.map((m) => m.saved), color: PALETTE[1] },
-  ], { fmt: fmtVnd });
+  ], { fmt: fmtHome });
 }
 
 /** Một câu dễ hiểu thay cho công thức "tỷ lệ tiết kiệm". */
 function summaryLine(S) {
   if (!(S.income > 0)) return '';
-  if (S.spend > S.income) return `<p class="bd-insight neg">Tháng này bạn tiêu nhiều hơn thu nhập ${fmtVnd(S.spend - S.income)}.</p>`;
+  if (S.spend > S.income) return `<p class="bd-insight neg">Tháng này bạn tiêu nhiều hơn thu nhập ${fmtHome(S.spend - S.income)}.</p>`;
   return `<p class="bd-insight">Tháng này bạn giữ lại được ${Math.round(S.savingsRate * 100)}% thu nhập.</p>`;
 }
 
@@ -60,7 +60,7 @@ function barList(rows, total, prev = null) {
     const pct = total > 0 ? (v / total) * 100 : 0;
     return `<li>
       <span class="bd-bars-name">${esc(c?.icon || '•')} ${esc(c?.name || id)}${prev ? ` ${deltaTag(v, prev[id])}` : ''}</span>
-      <span class="bd-bars-val">${fmtVnd(v)} <small class="muted">${Math.round(pct)}%</small></span>
+      <span class="bd-bars-val">${fmtHome(v)} <small class="muted">${Math.round(pct)}%</small></span>
       <span class="bar"><i style="width:${pct.toFixed(1)}%"></i></span>
     </li>`;
   }).join('')}</ul>`;

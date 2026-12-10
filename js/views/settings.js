@@ -2,7 +2,7 @@ import { state, local, saveLocal, commit, replaceState } from '../store.js';
 import * as sync from '../sync.js';
 import { DEFAULTS } from '../config.js';
 import { esc, toast, downloadFile, timeAgo, todayKey, locale } from '../util.js';
-import { fxRate } from '../calc.js';
+import { CURRENCIES, currencyInfo } from '../currency.js';
 import { tabOrder, setTabOrder, resetTabOrder } from '../nav.js';
 import { icon } from '../icons.js';
 
@@ -80,9 +80,10 @@ export function renderSettings(root, ctx) {
       <div class="card">
         <h3>Hiển thị & tính toán</h3>
         <form id="st-form" class="form-grid">
-          <label>Tiền tệ hiển thị<select name="displayCurrency">${['USD', 'VND'].map((c) => `<option ${s.displayCurrency === c ? 'selected' : ''}>${c}</option>`).join('')}</select></label>
-          <label>Tỷ giá USD/VND <small class="muted">(trống = ${Math.round(fxRate()).toLocaleString(locale())})</small>
-            <input name="fxManual" type="number" step="any" value="${esc(s.fxManual ?? '')}"></label>
+          <label>Tiền tệ chính <small class="muted">(thu chi, nợ — đổi sau không quy đổi số đã ghi)</small>
+            <select name="currency">${Object.keys(CURRENCIES).map((c) => `<option ${s.currency === c ? 'selected' : ''}>${c}</option>`).join('')}</select></label>
+          ${s.currency !== 'USD' ? `<label>${esc(s.currency)} / 1 USD <small class="muted">(trống = ${currencyInfo(s.currency).rate.toLocaleString(locale())})</small>
+            <input name="fxManual" type="number" step="any" value="${esc(s.fxManual ?? '')}"></label>` : ''}
           <div class="form-actions"><button class="btn primary">Lưu</button></div>
         </form>
       </div>
@@ -154,9 +155,11 @@ export function renderSettings(root, ctx) {
   root.querySelector('#st-form').onsubmit = (e) => {
     e.preventDefault();
     const f = new FormData(e.target);
+    const currency = f.get('currency');
     Object.assign(s, {
-      displayCurrency: f.get('displayCurrency'),
-      fxManual: f.get('fxManual') ? Number(f.get('fxManual')) : null,
+      currency,
+      // tỷ giá tự nhập thuộc về 1 cặp tiền: đổi tiền tệ chính thì bỏ
+      fxManual: currency === s.currency && f.get('fxManual') ? Number(f.get('fxManual')) : null,
     });
     commit({ edit: true });
     toast('Đã lưu cài đặt', 'ok');

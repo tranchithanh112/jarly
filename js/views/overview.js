@@ -1,5 +1,6 @@
 import { state, commit } from '../store.js';
-import { totals, toUSD, fxRate, cashBalance } from '../calc.js';
+import { totals, toUSD, fxRate, cashBalance, homeCurrency } from '../calc.js';
+import { currencyOptions } from '../currency.js';
 import { donut, PALETTE } from '../charts.js';
 import { fillDaily } from '../series.js';
 import { goalProgress, snapshotTrend, monthRecap, netWorthChange, staleAccounts } from '../insights.js';
@@ -7,11 +8,13 @@ import { historyCard, bindHistory } from './history-card.js';
 import { openSheet } from '../sheet.js';
 import { amountField, amountText, bindAmount } from './budget-entry.js';
 import {
-  monthSummary, recentAverage, healthScore, debtMonthlyVnd, parseAmount, setAnchor, monthKey, localToday, shiftMonth, SPEND_JARS,
+  monthSummary, recentAverage, healthScore, debtMonthly as debtMonthlyOf, parseAmount, setAnchor, monthKey, localToday, shiftMonth, SPEND_JARS,
 } from '../budget.js';
-import { esc, fmtMoney, fmtPct, pnlClass, uid, fmtNative, toast, fmtDate } from '../util.js';
+import { esc, fmtMoney, fmtPct, pnlClass, uid, fmtNative, fmtHome, toast, fmtDate } from '../util.js';
 
-const vnd = (v, o) => fmtMoney(toUSD(v, 'VND'), o);
+const home = (v, o) => fmtMoney(toUSD(v, homeCurrency()), o);
+const currencySelect = (sel = homeCurrency()) =>
+  currencyOptions(homeCurrency()).map((c) => `<option ${c === sel ? 'selected' : ''}>${c}</option>`).join('');
 const mmyy = (ym) => `${ym.slice(5)}/${ym.slice(0, 4)}`;
 
 // Bấm vào 1 tiêu chí điểm sức khỏe → tới chỗ sửa được nó: [tab | scroll, đích, gợi ý]
@@ -37,7 +40,7 @@ export function financialHealth() {
   const savingsRate = avg?.savingsRate ?? cur.savingsRate;
   const liquidUsd = t.cash;
   const emergencyMonths = spend > 0 ? (liquidUsd * rate) / spend : null;
-  const debtMonthly = debtMonthlyVnd(b, rate);
+  const debtMonthly = debtMonthlyOf(b, rate);
   const debtToIncome = income > 0 ? debtMonthly / income : null;
   const jarsOver = cur.income > 0 ? cur.jars.filter((j) => SPEND_JARS.has(j.id) && j.ratio > 1).length : null;
   const health = healthScore({ savingsRate, emergencyMonths, emergencyTarget: b.emergencyTarget, debtToIncome, jarsOver });
@@ -61,7 +64,7 @@ export function renderOverview(root, ctx) {
   const goal = state.settings.goal?.amount > 0 ? state.settings.goal : null;
   const saveVnd = H.avg ? H.avg.income - H.avg.spend : null;
   const trendUsd = snapshotTrend(state.snapshots);
-  const monthly = saveVnd > 0 ? { usd: toUSD(saveVnd, 'VND'), from: 'budget' } : trendUsd > 0 ? { usd: trendUsd, from: 'trend' } : null;
+  const monthly = saveVnd > 0 ? { usd: toUSD(saveVnd, homeCurrency()), from: 'budget' } : trendUsd > 0 ? { usd: trendUsd, from: 'trend' } : null;
   const g = goal && goalProgress({ totalUsd: t.total, goalUsd: toUSD(goal.amount, goal.currency), monthlyUsd: monthly?.usd });
 
   // ---- tóm tắt tháng
@@ -75,8 +78,8 @@ export function renderOverview(root, ctx) {
       <div class="kpi hero"><span>Tài sản ròng</span><b>${fmtMoney(t.total)}</b>
         ${nw ? `<span class="nw-change ${pnlClass(nw.change)}">${nw.change >= 0 ? '▲' : '▼'} ${fmtMoney(Math.abs(nw.change), { compact: true })}${nw.pct != null ? ` (${fmtPct(Math.abs(nw.pct), { sign: false })})` : ''} so với ${nw.days} ngày trước</span>` : ''}
         <small>Tài sản ${fmtMoney(t.assets, { compact: true })}${t.debt ? ' − nợ ' + fmtMoney(t.debt, { compact: true }) : ''}</small></div>
-      <div class="kpi"><span>Dòng tiền tháng này</span><b class="${pnlClass(cur.income - cur.spend)}">${hasBudget ? vnd(cur.income - cur.spend, { sign: true }) : '—'}</b>
-        <small>${hasBudget ? `Thu ${vnd(cur.income, { compact: true })} · tiêu ${vnd(cur.spend, { compact: true })}` : 'Nhập thu chi ở tab Thu chi'}</small></div>
+      <div class="kpi"><span>Dòng tiền tháng này</span><b class="${pnlClass(cur.income - cur.spend)}">${hasBudget ? home(cur.income - cur.spend, { sign: true }) : '—'}</b>
+        <small>${hasBudget ? `Thu ${home(cur.income, { compact: true })} · tiêu ${home(cur.spend, { compact: true })}` : 'Nhập thu chi ở tab Thu chi'}</small></div>
       <div class="kpi"><span>Tỷ lệ tiết kiệm</span><b>${H.savingsRate == null ? '—' : fmtPct(H.savingsRate, { sign: false })}</b>
         <small>${H.avg ? `TB ${H.avg.months} tháng gần nhất` : 'Tháng này'}</small></div>
       <div class="kpi"><span>Quỹ dự phòng</span>${H.emergencyMonths == null
@@ -99,7 +102,7 @@ export function renderOverview(root, ctx) {
             : g.done ? '' : ' · nhập thu chi vài tháng để ước tính ngày đạt'}</p>`
         : `<form id="goal-form" class="inline-form">
             <input name="amount" placeholder="vd 1 tỷ, 500tr, 50000" value="${goal ? esc(goal.amount) : ''}" required>
-            <select name="currency">${['VND', 'USD'].map((c) => `<option ${(goal?.currency || 'VND') === c ? 'selected' : ''}>${c}</option>`).join('')}</select>
+            <select name="currency">${currencySelect(goal?.currency)}</select>
             <button class="btn primary">Lưu</button>
             ${goal ? '<button type="button" class="btn" id="goal-cancel">Hủy</button><button type="button" class="link danger" id="goal-del">Xóa</button>' : ''}
           </form>
@@ -110,10 +113,10 @@ export function renderOverview(root, ctx) {
           ${recap.hasBudget ? '<button type="button" class="link" id="recap-open">Xem tổng kết</button>' : ''}
           <div class="seg">${[['prev', 'Tháng trước'], ['cur', 'Tháng này']].map(([k, l]) => `<button data-recap="${k}" class="${recapWhich === k ? 'on' : ''}">${l}</button>`).join('')}</div></div>
         <div class="recap-grid">
-          <div><span>Chi tiêu</span><b>${recap.hasBudget ? vnd(recap.spend) : '—'}</b>
+          <div><span>Chi tiêu</span><b>${recap.hasBudget ? home(recap.spend) : '—'}</b>
             <small class="${recap.spendDelta > 0 ? 'neg' : recap.spendDelta < 0 ? 'pos' : ''}">${recap.spendDelta != null ? `${fmtPct(recap.spendDelta)} so với tháng trước` : recap.hasBudget ? '' : 'Chưa nhập thu chi'}</small></div>
-          <div><span>Thu nhập</span><b>${recap.hasBudget ? vnd(recap.income) : '—'}</b>
-            <small>${recap.saved ? `Để dành & đầu tư ${vnd(recap.saved, { compact: true })}` : ''}</small></div>
+          <div><span>Thu nhập</span><b>${recap.hasBudget ? home(recap.income) : '—'}</b>
+            <small>${recap.saved ? `Để dành & đầu tư ${home(recap.saved, { compact: true })}` : ''}</small></div>
           <div><span>Tài sản ròng</span><b class="${pnlClass(recap.net?.change)}">${recap.net ? fmtMoney(recap.net.change, { sign: true }) : '—'}</b>
             <small>${recap.net ? `${recap.net.pct != null ? fmtPct(recap.net.pct) + ' · ' : ''}${fmtMoney(recap.net.start, { compact: true })} → ${fmtMoney(recap.net.end, { compact: true })}` : 'Chưa đủ dữ liệu'}</small></div>
         </div>
@@ -166,13 +169,13 @@ export function renderOverview(root, ctx) {
         <form class="inline-form" id="cash-form">
           <input name="name" placeholder="Tên (vd: Tiết kiệm VCB)" required>
           <input name="amount" inputmode="decimal" placeholder="Số dư (vd 52tr)" required>
-          <select name="currency"><option>VND</option><option>USD</option></select>
+          <select name="currency">${currencySelect()}</select>
           <button class="btn">Thêm</button>
         </form>
       </div>
 
       <div class="card" id="ov-debt">
-        <div class="card-head"><h3>Nợ</h3><small class="muted">${b.debts.length ? 'Trả hằng tháng ' + vnd(H.debtMonthly) : 'Không có nợ'}</small></div>
+        <div class="card-head"><h3>Nợ</h3><small class="muted">${b.debts.length ? 'Trả hằng tháng ' + home(H.debtMonthly) : 'Không có nợ'}</small></div>
         <table class="tbl">
           <tbody>
             ${b.debts.map((d) => `
@@ -189,7 +192,7 @@ export function renderOverview(root, ctx) {
           <input name="balance" inputmode="decimal" placeholder="Dư nợ (vd 52tr)" required>
           <input name="monthly" inputmode="decimal" placeholder="Trả / tháng (vd 3tr)">
           <input name="rate" type="number" step="any" placeholder="Lãi %/năm" style="max-width:110px">
-          <select name="currency"><option>VND</option><option>USD</option></select>
+          <select name="currency">${currencySelect()}</select>
           <button class="btn">Thêm</button>
         </form>
       </div>
@@ -245,7 +248,7 @@ export function renderOverview(root, ctx) {
     const name = String(f.get('name') || '').trim();
     if (!name) return toast('Nhập tên', 'error');
     const c = { id: uid(), name, currency: f.get('currency') };
-    const n = c.currency === 'VND' ? parseAmount(f.get('amount')) : Number(f.get('amount'));
+    const n = parseAmount(f.get('amount'));
     if (!Number.isFinite(n)) return toast('Số tiền không hợp lệ', 'error');
     setAnchor(c, n);
     state.cash.push(c);
@@ -301,8 +304,7 @@ export function renderOverview(root, ctx) {
     const f = Object.fromEntries(new FormData(e.target));
     const name = String(f.name || '').trim();
     if (!name) return toast('Nhập tên', 'error');
-    // VND hiểu cách gõ "52tr", "3,5tr"; USD gõ số thường
-    const num = (v) => (f.currency === 'VND' ? parseAmount(v) : Number(String(v || '').replace(',', '.')));
+    const num = parseAmount;
     const balance = num(f.balance);
     if (!(balance >= 0)) return toast('Số tiền không hợp lệ', 'error');
     b.debts.push({
@@ -364,7 +366,7 @@ function openMonthReport(recap) {
   const cats = Object.fromEntries(b.categories.map((c) => [c.id, c]));
   const top = Object.entries(S.byCat).filter(([id]) => SPEND_JARS.has(cats[id]?.jar || 'nec')).sort((x, y) => y[1] - x[1]).slice(0, 3);
   const kept = S.income > 0 ? Math.round(((S.income - S.spend) / S.income) * 100) : null;
-  const fv = (v) => fmtNative(v, 'VND');
+  const fv = (v) => fmtHome(v);
   openSheet({
     title: `Tổng kết tháng ${mmyy(recap.ym)}`,
     body: `<div class="report">
@@ -388,25 +390,22 @@ function openMonthReport(recap) {
   });
 }
 
-/** Bảng nhập 1 số tiền (thay hộp prompt của trình duyệt). VND có nút 000 / nghìn / triệu; USD gõ số thập phân. */
+/** Bảng nhập 1 số tiền (thay hộp prompt của trình duyệt). */
 function openAmountSheet({ title, hint, currency, value, onSave }) {
-  const vnd = currency === 'VND';
   openSheet({
     title,
     body: `<form class="entry" novalidate>
       <p class="muted small">${esc(hint)}</p>
-      ${vnd ? amountField(amountText(value), true)
-        : `<label class="field"><span>Số tiền (${esc(currency)})</span>
-          <input name="amount" inputmode="decimal" autocomplete="off" value="${esc(value)}" autofocus></label>`}
+      ${amountField(amountText(value), true, currency)}
       <button class="btn primary big">Lưu</button>
     </form>`,
     onMount: (el, close) => {
-      const input = vnd ? bindAmount(el) : el.querySelector('[name=amount]');
+      const input = bindAmount(el);
       input.addEventListener('input', () => input.classList.remove('invalid'));
       el.querySelector('form').onsubmit = (e) => {
         e.preventDefault();
         const raw = input.value.trim();
-        const n = vnd ? parseAmount(raw) : Number(raw.replace(',', '.'));
+        const n = parseAmount(raw);
         if (!raw || !Number.isFinite(n) || n < 0) {
           input.classList.add('invalid');
           input.focus();

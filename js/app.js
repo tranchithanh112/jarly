@@ -1,7 +1,8 @@
 import { state, local, loadState, commit, onCommit, takeSnapshot } from './store.js';
-import { totals, fxRate } from './calc.js';
+import { totals, fxRate, homeCurrency } from './calc.js';
+import { currencyOptions } from './currency.js';
 import * as sync from './sync.js';
-import { captureDrafts, restoreDrafts, isTyping, $, $$, toast, showFlash, setDisplayCurrency, esc, isPrivate, setPrivate } from './util.js';
+import { captureDrafts, restoreDrafts, isTyping, $, $$, toast, showFlash, setCurrencies, esc, isPrivate, setPrivate } from './util.js';
 import { icon } from './icons.js';
 import { tr, translateDom, setLang, getLang } from './i18n.js';
 import { loadPalette, setChartAnimation } from './charts.js';
@@ -68,8 +69,14 @@ function snapshot() {
 // ================= Render =================
 
 function applyCurrency() {
-  setDisplayCurrency(state.settings.displayCurrency, fxRate());
-  $('#cur-select').value = state.settings.displayCurrency;
+  const home = homeCurrency();
+  const options = currencyOptions(home);
+  const display = options.includes(state.settings.displayCurrency) ? state.settings.displayCurrency : home;
+  setCurrencies({ display, home, rate: fxRate() });
+  const sel = $('#cur-select');
+  sel.innerHTML = options.map((c) => `<option>${c}</option>`).join('');
+  sel.value = display;
+  sel.hidden = options.length < 2;
 }
 
 // Vẽ lại do tác vụ nền (đồng bộ) không được cướp focus khi đang gõ: hoãn tới khi rời ô nhập,
