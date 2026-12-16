@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {
   parseAmount, defaultBudget, generateRecurring, monthSummary, recentAverage, healthScore, mergeBudget, shiftMonth,
   spendingBudget, dayLabel, formatAmountInput, applyAmountKey, restoreTx,
-  spendForecast, upcomingBills, quickPicks, searchTxs, parseQuickEntry, unusualAmount,
+  spendForecast, upcomingBills, quickPicks, searchTxs, parseQuickEntry, parseQuickBatch, unusualAmount, txClock,
 } from '../js/budget.js';
 
 test('parseQuickEntry: gõ nhanh tách số tiền, danh mục, ghi chú', () => {
@@ -15,6 +15,57 @@ test('parseQuickEntry: gõ nhanh tách số tiền, danh mục, ghi chú', () =>
   assert.deepEqual(p('grab về nhà 45.000'), [45000, 'transport', 'expense', 'grab về nhà']);
   assert.deepEqual(p('tiền điện 1,2tr'), [1.2e6, 'bills', 'expense', 'tiền điện']);
   assert.deepEqual(p('linh tinh'), [null, null, 'expense', 'linh tinh']);
+});
+
+test('parseQuickEntry: ngày, giờ, tài khoản, 1tr2, học từ ghi chú cũ', () => {
+  const b = defaultBudget();
+  const today = '2026-12-16'; // thứ 4
+  const accounts = [{ id: 'mm', name: 'Momo' }, { id: 'vcb', name: 'VCB lương' }];
+  const p = (s) => parseQuickEntry(s, b, { today, accounts });
+  assert.deepEqual(p('grab 45k hôm qua 8h tối momo'),
+    { amount: 45000, cat: 'transport', type: 'expense', note: 'grab', date: '2026-12-15', time: '20:00', acc: 'mm' });
+  assert.equal(p('phở 50k hkia').date, '2026-12-14');
+  assert.equal(p('phở 50k t2').date, '2026-12-14');
+  assert.equal(p('phở 50k cn').date, '2026-12-13');
+  assert.equal(p('quà 200k 28/12').date, '2025-12-28');
+  assert.equal(p('quà 200k 3/12').date, '2026-12-03');
+  assert.equal(p('cà phê 35k 7h30').time, '07:30');
+  assert.equal(p('ăn 60k 1h trưa').time, '13:00');
+  assert.equal(p('lương 25 triệu vcb lương').acc, 'vcb');
+  assert.equal(p('xe 1tr2').amount, 1.2e6);
+  assert.equal(p('ăn trưa 60k').time, null);
+  b.txs.push({ id: 'x1', date: '2026-12-01', type: 'expense', cat: 'fun', amount: 49000, note: 'Trà sữa' });
+  assert.deepEqual([p('trà sữa').cat, p('trà sữa').amount], ['fun', 49000]);
+  b.txs.push({ id: 'g1', date: '2026-12-10', type: 'expense', cat: 'food', amount: 40000, note: 'grab' });
+  assert.equal(p('grab 40k').cat, 'food'); // đã sửa danh mục lần trước → lần sau theo
+});
+
+test('parseQuickEntry: tiếng Anh (am/pm, yesterday, thứ, m/d)', () => {
+  const b = defaultBudget();
+  const p = (s) => parseQuickEntry(s, b, { today: '2026-12-16', dayFirst: false });
+  assert.deepEqual(p('coffee 4.5 yesterday 8am'),
+    { amount: 4.5, cat: 'cafe', type: 'expense', note: 'coffee', date: '2026-12-15', time: '08:00', acc: null });
+  assert.equal(p('lunch 12 1:30pm').time, '13:30');
+  assert.equal(p('lunch 12 12am').time, '00:00');
+  assert.equal(p('uber 18 mon').date, '2026-12-14');
+  assert.equal(p('taxi 9 friday').date, '2026-12-11');
+  assert.equal(p('money 5').date, null);
+  assert.equal(p('rent 1200 12/3').date, '2026-12-03');
+  assert.equal(p('salary 5000').cat, 'salary');
+});
+
+test('parseQuickBatch: mỗi dòng / dấu ; là 1 khoản', () => {
+  const b = defaultBudget();
+  const r = parseQuickBatch('phở 50k\ncf 30k;  grab 40k hôm qua\n\n', b, { today: '2026-12-16' });
+  assert.deepEqual(r.map((x) => [x.cat, x.amount, x.date]),
+    [['food', 50000, null], ['cafe', 30000, null], ['transport', 40000, '2026-12-15']]);
+});
+
+test('txClock: giờ đã nhập, không thì giờ ghi nếu cùng ngày', () => {
+  const at = new Date(2026, 11, 16, 9, 5).getTime();
+  assert.equal(txClock({ id: 'a', date: '2026-12-16', time: '21:40', at }), '21:40');
+  assert.equal(txClock({ id: 'a', date: '2026-12-16', at }), '09:05');
+  assert.equal(txClock({ id: 'a', date: '2026-12-10', at }), '');
 });
 
 test('unusualAmount: cao gấp > 3 lần trung vị 90 ngày thì cảnh báo', () => {

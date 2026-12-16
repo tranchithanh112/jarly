@@ -1,6 +1,6 @@
 import { state } from '../store.js';
 import {
-  monthSummary, shiftMonth, monthKey, localToday, catMap, spendingBudget, dayLabel, SPEND_JARS, spendForecast, upcomingBills, searchTxs,
+  monthSummary, shiftMonth, monthKey, localToday, catMap, spendingBudget, dayLabel, SPEND_JARS, spendForecast, upcomingBills, searchTxs, txClock,
 } from '../budget.js';
 import { esc, fmtHome } from '../util.js';
 import { locale } from '../i18n.js';
@@ -98,7 +98,7 @@ function renderSearch(body, b, q, today) {
 function dayGroups(txs, b, today, withYear = false) {
   const cats = catMap(b);
   const byDay = new Map();
-  for (const t of [...txs].sort((x, y) => y.date.localeCompare(x.date) || recordedAt(y) - recordedAt(x))) {
+  for (const t of [...txs].sort((x, y) => y.date.localeCompare(x.date) || txClock(y).localeCompare(txClock(x)) || (y.at ?? y.u ?? 0) - (x.at ?? x.u ?? 0))) {
     if (!byDay.has(t.date)) byDay.set(t.date, []);
     byDay.get(t.date).push(t);
   }
@@ -172,15 +172,9 @@ function jarsList(S) {
   }).join('')}</ul>`;
 }
 
-const recordedAt = (t) => t.at ?? t.u ?? 0;
-
-/** Giờ ghi khoản — chỉ khi ghi đúng ngày của khoản đó (khoản ghi bù cho ngày cũ thì giờ ghi không phải giờ chi). */
 function txTime(t) {
-  const at = recordedAt(t);
-  if (!at || t.id.startsWith('rec:')) return '';
-  const d = new Date(at);
-  const day = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-  return day === t.date ? d.toLocaleTimeString(locale(), { hour: '2-digit', minute: '2-digit' }) : '';
+  const hm = txClock(t);
+  return hm ? new Date(`${t.date}T${hm}`).toLocaleTimeString(locale(), { hour: '2-digit', minute: '2-digit' }) : '';
 }
 
 function txRow(t, cats) {
